@@ -1,0 +1,12 @@
+<!doctype html><html><body style="margin:0"><canvas id=c width=1400 height=800></canvas>
+<script src="lib/three.min.js"></script><script src="lib/GLTFLoader.js"></script>
+<script>
+const r=new THREE.WebGLRenderer({canvas:document.getElementById('c')}); r.outputEncoding=THREE.sRGBEncoding;
+const s=new THREE.Scene(); s.background=new THREE.Color('#9cc9dc'); s.add(new THREE.HemisphereLight(0xffffff,0x666666,1.2)); const d=new THREE.DirectionalLight(0xffffff,1); d.position.set(5,10,7); s.add(d);
+const cam=new THREE.PerspectiveCamera(40,1400/800,.1,500); const mode=location.hash.slice(1)||'side';
+const water=new THREE.Mesh(new THREE.PlaneGeometry(200,200).rotateX(-Math.PI/2), new THREE.MeshBasicMaterial({color:'#2a6f9a',transparent:true,opacity:.5})); s.add(water);
+const L=new THREE.GLTFLoader(); const list=['wc/boat-sail-a','wc/boat-fishing-small','wc/boat-tug-a','wc/ship-cargo-a','wc/ship-cargo-b','wc/ship-cargo-c','wc/ship-large','pk/ship-large','pk/ship-small','pk/ship-pirate-small'];
+let x=-60; const jobs=list.map((n,i)=>new Promise(res=>L.load('models/'+n+'.glb',g=>{const o=g.scene; const b=new THREE.Box3().setFromObject(o); const sz=b.getSize(new THREE.Vector3()); const sc=10/sz.z; o.scale.setScalar(sc); o.position.set(-58+i*13,0,0); s.add(o);
+ const ar=new THREE.ArrowHelper(new THREE.Vector3(0,0,-1),new THREE.Vector3(-58+i*13,sz.y*sc+1,0),5,0xff0000,1.5,1); s.add(ar); res();},undefined,e=>{console.log('ERR',n,e);res();})));
+Promise.all(jobs).then(()=>{ if(mode==='side'){cam.position.set(0,6,60);cam.lookAt(0,3,0);} else {cam.position.set(0,90,1);cam.lookAt(0,0,0);} r.render(s,cam); document.title='done';});
+</script></body></html>

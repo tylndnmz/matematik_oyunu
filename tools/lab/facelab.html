@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#cfe7f2}canvas{display:block}</style></head><body>
+<script src="lib/three.min.js"></script><script src="lib/GLTFLoader.js"></script><script src="lib/SkeletonUtils.js"></script><script src="face.js"></script>
+<script>
+const R = new THREE.WebGLRenderer({ antialias:true }); R.setSize(innerWidth, innerHeight); R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; document.body.appendChild(R.domElement);
+const S = new THREE.Scene(); S.background = new THREE.Color(0xcfe7f2); const cam = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, .01, 100);
+S.add(new THREE.HemisphereLight(0xffffff, 0x886644, 1)); const d = new THREE.DirectionalLight(0xffffff, 1.2); d.position.set(2, 4, 5); S.add(d);
+const L = new THREE.GLTFLoader(); window.M = {}; window.ready = 0;
+const names = (new URLSearchParams(location.search).get("m") || "Casual_Female").split(",");
+names.forEach((n, i) => L.load("models/qc/" + n + ".json", g => { const o = THREE.SkeletonUtils.clone(g.scene); o.traverse(c => { if (c.isMesh){ c.frustumCulled = false; } }); o.position.x = i * 1.2; S.add(o); o.traverse(c => { if (c.isMesh) for (const m of [].concat(c.material)) if (m.name === 'Face') m.visible = false; else if (m.name === 'Skin') m.color.set('#f0c09a').convertSRGBToLinear(); }); lookColor(o, 'qc/' + n); addFace(o, 'qc/' + n); dressHero(o, 'qc/' + n); let hb; o.traverse(c => { if (c.isBone && c.name === 'Head') hb = c; }); hb.scale.setScalar(1.08);
+  const mx = new THREE.AnimationMixer(o); g.animations.forEach(a => a.tracks = a.tracks.filter(t => t.name !== "Head.scale")); const c = g.animations.find(a => a.name === "idle") || g.animations[0]; if (c) mx.clipAction(c).play(); M[n] = { o, mx, g }; window.ready++; }));
+window.MXD = null; fetch('models/mx/anims.json').then(r=>r.json()).then(d=>MXD=d);
+window.mxClip = (nm) => { const d = MXD[nm], san = THREE.PropertyBinding.sanitizeNodeName, one = d.t.length < 2, t = one ? [0,.5] : d.t, tr = [];
+  for (const [b, q] of Object.entries(d.q)) tr.push(new THREE.QuaternionKeyframeTrack(san(b) + '.quaternion', t, one ? q[0].concat(q[0]) : q.flat()));
+  tr.push(new THREE.VectorKeyframeTrack('Hips.position', t, one ? d.hp[0].concat(d.hp[0]) : d.hp.flat())); return new THREE.AnimationClip(nm, -1, tr); };
+window.mxPlay = (k, nm, at) => { const m = M[k]; m.mx.stopAllAction(); const a = m.mx.clipAction(mxClip(nm)); a.play(); m.mx.setTime(at || 0); };
+window.look = (p, l) => { cam.position.set(...p); cam.lookAt(...l); };
+look([0, 1.5, 4], [0, 1.2, 0]);
+let last = performance.now(); (function loop(){ const now = performance.now(), dt = (now - last) / 1000; last = now; for (const k in M) M[k].mx.update(dt); faceTick(dt); if (window.onFrame) onFrame(dt, now / 1000); R.render(S, cam); requestAnimationFrame(loop); })();
+</script></body></html>

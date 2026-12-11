@@ -1,0 +1,221 @@
+{
+  "accessors": [
+    {
+      "name": "Carpet_1_Plane.008-Mesh_0_positions",
+      "componentType": 5126,
+      "count": 66,
+      "min": [
+        -1.0581949949264526,
+        -0.0008670000243000686,
+        -1.5559699535369873
+      ],
+      "max": [
+        1.0730359554290771,
+        0.03579099848866463,
+        1.5372400283813477
+      ],
+      "type": "VEC3",
+      "bufferView": 0,
+      "byteOffset": 0
+    },
+    {
+      "name": "Carpet_1_Plane.008-Mesh_0_normals",
+      "componentType": 5126,
+      "count": 66,
+      "min": [
+        -0.0688985213637352,
+        0.9785287976264954,
+        -0.16899791359901428
+      ],
+      "max": [
+        0.040400128811597824,
+        0.9999905824661255,
+        0.2061060667037964
+      ],
+      "type": "VEC3",
+      "bufferView": 1,
+      "byteOffset": 0
+    },
+    {
+      "name": "Carpet_1_Plane.008-Mesh_0_indices",
+      "componentType": 5123,
+      "count": 192,
+      "min": [
+        0
+      ],
+      "max": [
+        65
+      ],
+      "type": "SCALAR",
+      "bufferView": 2,
+      "byteOffset": 0
+    },
+    {
+      "name": "Carpet_1_Plane.008-Mesh_1_positions",
+      "componentType": 5126,
+      "count": 44,
+      "min": [
+        -1.00062096118927,
+        -0.00035700001171790063,
+        -1.46642005443573
+      ],
+      "max": [
+        1.0147910118103027,
+        0.03430800139904022,
+        1.4586939811706543
+      ],
+      "type": "VEC3",
+      "bufferView": 0,
+      "byteOffset": 792
+    },
+    {
+      "name": "Carpet_1_Plane.008-Mesh_1_normals",
+      "componentType": 5126,
+      "count": 44,
+      "min": [
+        -0.03260153904557228,
+        0.9785287976264954,
+        -0.16899791359901428
+      ],
+      "max": [
+        0.029799452051520348,
+        0.9999905824661255,
+        0.2061060667037964
+      ],
+      "type": "VEC3",
+      "bufferView": 1,
+      "byteOffset": 792
+    },
+    {
+      "name": "Carpet_1_Plane.008-Mesh_1_indices",
+      "componentType": 5123,
+      "count": 132,
+      "min": [
+        0
+      ],
+      "max": [
+        43
+      ],
+      "type": "SCALAR",
+      "bufferView": 2,
+      "byteOffset": 384
+    }
+  ],
+  "asset": {
+    "generator": "obj2gltf",
+    "version": "2.0"
+  },
+  "buffers": [
+    {
+      "name": "Carpet_1",
+      "byteLength": 3288,
+      "uri": "data:application/octet-stream;base64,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DgARAA8AEQAOABAAEAAKABEACgAQAAsADAATAA0AEwAMABIAEgAVABMAFQASABQAFAAIABUACAAUAAkAFwAZABYAGQAXABgAGwAdABoAHQAbABwAHwAhAB4AIQAfACAAIwAlACIAJQAjACQAJwApACYAKQAnACgAHgArACoAKwAeACEALQAvACwALwAtAC4AFgAuAC0ALgAWABkAMQAzADAAMwAxADIANAAoACcAKAA0ADUAJgAkACMAJAAmACkAMAAcABsAHAAwADMALAA3ADYANwAsAC8AIgA5ADgAOQAiACUAOAAgAB8AIAA4ADkAOgA1ADQANQA6ADsAPQA/ADwAPwA9AD4AKgA+AD0APgAqACsANgBBAEAAQQA2ADcAPAAYABcAGAA8AD8AQAAyADEAMgBAAEEAGgA7ADoAOwAaAB0AAQADAAAAAwABAAIABQAHAAQABwAFAAYACQALAAgACwAJAAoADQAPAAwADwANAA4AEQATABAAEwARABIABAAVABQAFQAEAAcAFwAZABYAGQAXABgAEAACAAEAAgAQABMADAAbABoAGwAMAA8AHQAfABwAHwAdAB4AIAAGAAUABgAgACEAIwAlACIAJQAjACQACAAOAA0ADgAIAAsAGgAeAB0AHgAaABsAFAAnACYAJwAUABUAFgApACgAKQAWABkAJgArACoAKwAmACcAAAAhACAAIQAAAAMAKAASABEAEgAoACkAHAAYABcAGAAcAB8AIgAKAAkACgAiACUAKgAkACMAJAAqACsA"
+    }
+  ],
+  "bufferViews": [
+    {
+      "name": "bufferView_0",
+      "buffer": 0,
+      "byteLength": 1320,
+      "byteOffset": 0,
+      "byteStride": 12,
+      "target": 34962
+    },
+    {
+      "name": "bufferView_1",
+      "buffer": 0,
+      "byteLength": 1320,
+      "byteOffset": 1320,
+      "byteStride": 12,
+      "target": 34962
+    },
+    {
+      "name": "bufferView_2",
+      "buffer": 0,
+      "byteLength": 648,
+      "byteOffset": 2640,
+      "target": 34963
+    }
+  ],
+  "materials": [
+    {
+      "name": "DarkRed",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.081977,
+          0.027901,
+          0.018534,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.903921569
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": false
+    },
+    {
+      "name": "LightOrange",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.439078,
+          0.263352,
+          0.084138,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.903921569
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": false
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Carpet_1_Plane.008-Mesh",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1
+          },
+          "indices": 2,
+          "material": 0,
+          "mode": 4
+        },
+        {
+          "attributes": {
+            "POSITION": 3,
+            "NORMAL": 4
+          },
+          "indices": 5,
+          "material": 1,
+          "mode": 4
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Carpet_1_Plane.008",
+      "mesh": 0
+    }
+  ],
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ]
+}
