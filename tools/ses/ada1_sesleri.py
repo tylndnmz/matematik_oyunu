@@ -702,7 +702,7 @@ LINES = [
   "dir": ""
  }
 ]
-REDO = []
+REDO = ["basamak|Merak ile Dubhe arası yaklaşık iki kare Beş katı hesap sende", "basamak|İşte orada Kuzey Yıldızı hiç yerinden oynamaz Pusulan kaybolsa bile kuzeyi gökyüzünden bulursun", "basamak|Hırsız haritadan son noktayı da kazımış Ama bu sayfada Harezmi nin el yazısıyla bir not var", "basamak|Sesim nasıl yeterince güzel mi", "meryem|Harika Sembolü okuyan haritayı da okur Defterine yazdım iki yanı köşeli parantezli AB doğru parçası tek parantezli AB ışın üstünde çift yönlü ok olan AB ise doğru", "meryem|Gönye seni yine aynı noktaya indirdi değil mi Ne kadar denesen de değişmez bir noktadan bir doğruya yalnız bir dikme çizilebilir", "meryem|Üç tayfanın dikmelerine bak Birincisi 2 2 kare ikincisi 1 7 kare üçüncüsü yine 2 2 kare", "meryem|Bir noktanın bir doğruya uzaklığı o noktadan doğruya çizilen dikmenin uzunluğudur Farklı noktaların uzaklıkları farklı olabilir birinci ve üçüncü tayfa gibi eşit de olabilir", "meryem|Haritaya yazdım T H R açısı köşe harfi H ortada Bu açı dik açı 90 derece Dik kesişen doğruları da ters T ye benzeyen bu işaretle gösteririz Açıları Pusula Kayalıkları nda daha çok konuşacağız", "meryem|Üç şamandıra da rıhtımdan 2 kare uzakta Şimdi cetveli doğru ayarına al ve iki şamandıradan geçen doğruyu çiz", "meryem|Bir doğrunun aynı tarafında ve ona eşit uzaklıktaki bütün noktalar o doğruya paralel bir doğru oluşturur Bu yeni doğruya küçük bir harfle d diyelim", "meryem|Haritaya yazdım d doğrusu ile rıhtım paraleldir Paraleli iki eğik çizgiyle gösteririz Doğruları iki noktayla da d gibi tek bir küçük harfle de adlandırabiliriz", "meryem|Cetvelimizde bölme yok ölçemeyiz Ama pergel ölçmeden taşır Sivri ucu K ye koy kalem ucunu tam L ye getir", "meryem|Tamam Pergelin açıklığı şimdi K ile L arasındaki uzunluk kadar Açıklığı hiç bozmadan sivri ucu Kuzey Fener e koy ve çemberini çiz"]
 
 # karakter: (Gemini sesi, oyunculuk tarifi)
 VOICES = {
@@ -733,6 +733,8 @@ def make_batches(lines, done):
     todo = [l for l in lines if l["key"] not in done]
     todo.sort(key=lambda l: (is_word(l["text"]), PRIORITY.index(l["v"])))
     batches, cur = [], []
+    for l in [l for l in todo if l["key"] in REDO]: batches.append([l])
+    todo = [l for l in todo if l["key"] not in REDO]
     for l in todo:
         if cur and (cur[0]["v"] != l["v"] or len(cur) >= 6 or sum(len(x["text"]) for x in cur) + len(l["text"]) > 800 or is_word(cur[0]["text"]) != is_word(l["text"])):
             batches.append(cur); cur = []
