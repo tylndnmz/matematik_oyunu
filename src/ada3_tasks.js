@@ -3,7 +3,7 @@
    =================================================================================== */
 PEOPLE.kerem = { n:"Mimar Kerem", rl:"Kule Adası’nın baş mimarı", av:"📐", pitch:.85, rate:.97 };
 PEOPLE.tolga = { n:"Muhafız Tolga", rl:"Kale kapısının muhafızı", av:"🛡️", pitch:.75, rate:1 };
-PEOPLE.nermin = { n:"Bayrakçı Nermin", rl:"Kule bayraklarının terzisi", av:"🚩", pitch:1.15, rate:1.05 };
+PEOPLE.nermin = { n:"Bayrakçı Beste", rl:"Kule bayraklarının terzisi", av:"🚩", pitch:1.15, rate:1.05 };
 const pathPoly = (x, pts, close = true) => { x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); if (close) x.closePath(); };
 const regPoly = (n, r, rot = -90) => Array.from({ length:n }, (_, i) => [Math.cos(rad(rot + i * 360 / n)) * r, Math.sin(rad(rot + i * 360 / n)) * r]);
 const segX = (p1, p2, p3, p4) => { const d = (p2.x - p1.x) * (p4.y - p3.y) - (p2.y - p1.y) * (p4.x - p3.x); if (Math.abs(d) < 1e-9) return null; const t = ((p3.x - p1.x) * (p4.y - p3.y) - (p3.y - p1.y) * (p4.x - p3.x)) / d, u = ((p3.x - p1.x) * (p2.y - p1.y) - (p3.y - p1.y) * (p2.x - p1.x)) / d; return t > 0 && t < 1 && u > 0 && u < 1 ? { x:p1.x + t * (p2.x - p1.x), y:p1.y + t * (p2.y - p1.y) } : null; };
@@ -277,8 +277,8 @@ function buildTriTask(){
 const WALK3 = { start:[10, .2], npcs:[
   { id:"kerem", n:"mc/character-male-a", at:[8.5, -.45], face:0, lines:[["kerem", "Hoş geldin! Ben Kerem, bu şehrin baş mimarıyım. Burada her taş, her kule, her bayrak bir şekilden yapılır."], ["kerem", "Hırsız gece planlarımı karıştırdı. Kulelerin taşlarını yerinden oynattı. Senin keskin gözlerine ihtiyacım var."]] },
   { id:"tolga", n:"mc/character-worker", at:[5.8, -.2], face:.6, lines:[["tolga", "Ben kapının muhafızıyım. Kara yelkenliyi iki kulenin arasından geçerken gördüm."], ["tolga", "Batı Kulesi’nden de Doğu Kulesi’nden de aynı anda görünüyordu. Uzaklıkları ölçebilsek yerini bulurduk."]] },
-  { id:"nermin", n:"mc/character-female-a", at:[12.4, -1.5], face:-.5, lines:[["nermin", "Ben Nermin, kule bayraklarını ben dikerim. Fırıncı Nesrin benim ikiz kardeşim, onu tanıyor musun?"], ["nermin", "Hırsız bütün üçgen bayraklarımı çalmış! Yenilerini yapmam lazım ama her biri başka biçimde olmalı."]] }],
-  obj:"Kale şehrinde dolaş", book:["Kale şehrinde", ["Mimar Kerem (meydanda)", "Muhafız Tolga (batı kulesinde)", "Bayrakçı Nermin (doğuda)"]],
+  { id:"nermin", n:"mc/character-female-a", at:[12.4, -1.5], face:-.5, lines:[["nermin", "Ben Beste, kule bayraklarını ben dikerim. Fırıncı Tülay benim ikiz kardeşim, onu tanıyor musun?"], ["nermin", "Hırsız bütün üçgen bayraklarımı çalmış! Yenilerini yapmam lazım ama her biri başka biçimde olmalı."]] }],
+  obj:"Kale şehrinde dolaş", book:["Kale şehrinde", ["Mimar Kerem (meydanda)", "Muhafız Tolga (batı kulesinde)", "Bayrakçı Beste (doğuda)"]],
   intro:[["yusuf", "Ben tekneyi bağlarım. Sen şehre gir, kimler ne görmüş öğren."], ["algo", "Bu şehirde her yer kule! Boynum ağrıdı bakmaktan."]],
   outro:[["algo", "Karışık planlar, çalınan bayraklar, iki kulenin arasındaki gemi… Hırsız yine bir şeyler çeviriyor!"], ["kerem", "Önce bayrakları yenileyelim, sonra o kara yelkenliyi bulalım."]] };
 async function arrival3(){ await seaScene(() => { const b = boatObj("pk/ship-medium", 8.5, "#2F7DD1", true); SEA.arr = b; b.position.copy(W(9, 15)); shot(Wv(6, 2.5, 8), Wv(9, 7, 4)); },

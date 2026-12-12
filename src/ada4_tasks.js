@@ -4,9 +4,9 @@
 PEOPLE.nazli = { n:"Nazlı Usta", rl:"Fener Limanı’nın ustası", av:"⚓", pitch:1.05, rate:1.04 };
 PEOPLE.riza = { n:"Rıza Dede", rl:"Emekli telsizci", av:"📻", pitch:.72, rate:.92 };
 PEOPLE.hasan = { n:"Boyacı Hasan", rl:"Tabela boyacısı", av:"🖌️", pitch:.9, rate:1.05 };
-PEOPLE.saadet = { n:"Saadet Hanım", rl:"Martı Yuvası pansiyonu", av:"🏠", pitch:1.1, rate:.98 };
-PEOPLE.ferit = { n:"Ferit Usta", rl:"Tersanenin sahibi", av:"🛠️", pitch:.8, rate:.95 };
-PEOPLE.leyla = { n:"Telsizci Leyla", rl:"Limanın kayıp telsizcisi", av:"🎧", pitch:1.15, rate:1.02 };
+PEOPLE.saadet = { n:"Lale Hanım", rl:"Martı Yuvası pansiyonu", av:"🏠", pitch:1.1, rate:.98 };
+PEOPLE.ferit = { n:"Çınar Usta", rl:"Tersanenin sahibi", av:"🛠️", pitch:.8, rate:.95 };
+PEOPLE.leyla = { n:"Telsizci Piraye", rl:"Limanın kayıp telsizcisi", av:"🎧", pitch:1.15, rate:1.02 };
 PEOPLE.kaptan = { n:"Kaptan", rl:"telsizden", av:"🧑‍✈️", pitch:.85, rate:1 };
 
 /* ---------- Turkish number words ---------- */
@@ -97,20 +97,20 @@ function crateSheet(cfg){ return new Promise(async res => {
 
 /* ---------- the shipyard: choosing within budget ---------- */
 function yardSheet(cfg){ return new Promise(res => {
-  const U = puzzleBox("Ferit’in tersanesi", cfg.text); const { cv, ctx:x, info, row } = U; const H = hinter([[{ t:"Kasandaki parayı geçmeyen fiyatlar arasından en büyüğünü seç. Basamak sayısına, sonra soldaki bölüğe bak." }]]);
+  const U = puzzleBox("Çınar’ın tersanesi", cfg.text); const { cv, ctx:x, info, row } = U; const H = hinter([[{ t:"Kasandaki parayı geçmeyen fiyatlar arasından en büyüğünü seç. Basamak sayısına, sonra soldaki bölüğe bak." }]]);
   const draw = () => { paperFill(x, 720, 460); x.fillStyle = "#5a3418"; x.font = "800 22px 'Baloo 2', sans-serif"; x.textAlign = "center"; x.fillText(`Kasan: ${nfmt(cfg.cash)} akçe`, 360, 50);
     cfg.ships.forEach((s, k) => { const ox = 30 + k * 170; x.fillStyle = "#efe2c2"; x.fillRect(ox, 80, 150, 290); x.fillStyle = s.col; x.beginPath(); x.moveTo(ox + 20, 200); x.lineTo(ox + 130, 200); x.lineTo(ox + 115, 230); x.lineTo(ox + 35, 230); x.fill(); x.fillStyle = "#fbf3df"; x.beginPath(); x.moveTo(ox + 75, 110); x.lineTo(ox + 75, 195); x.lineTo(ox + 120, 190); x.fill();
       x.fillStyle = "#3a2412"; x.font = "800 17px 'Baloo 2', sans-serif"; x.fillText(s.n, ox + 75, 270); x.font = "800 16px 'Baloo 2', sans-serif"; x.fillText(nfmt(s.p) + " akçe", ox + 75, 300); x.font = "700 13px 'Baloo 2', sans-serif"; x.fillText(s.d, ox + 75, 325);
       x.fillStyle = "#e9d7b0"; x.beginPath(); x.roundRect(ox + 25, 390, 100, 40, 8); x.fill(); x.fillStyle = "#3a2412"; x.font = "800 16px 'Baloo 2', sans-serif"; x.fillText("Bunu al", ox + 75, 416); }); info.textContent = ""; };
   cv.onpointerdown = async e => { const p = cvPos(cv, e); const k = cfg.ships.findIndex((_, j) => p.x > 55 + j * 170 && p.x < 155 + j * 170 && p.y > 390 && p.y < 430); if (k < 0) return; const s = cfg.ships[k];
-    if (s.p > cfg.cash){ SFX.bad(); H.fail(); toast(`Ferit: “${nfmt(s.p)} akçe! Kasanda ${nfmt(cfg.cash)} var evladım, yetmez.”`, "bad", 3200); return; }
-    const best = Math.max(...cfg.ships.filter(q => q.p <= cfg.cash).map(q => q.p)); if (s.p !== best){ SFX.bad(); H.fail(); toast("Ferit: “Bu tekne uzun yola dayanmaz. Paran daha iyisine yetiyor!”", "bad", 3000); return; }
+    if (s.p > cfg.cash){ SFX.bad(); H.fail(); toast(`Çınar: “${nfmt(s.p)} akçe! Kasanda ${nfmt(cfg.cash)} var evladım, yetmez.”`, "bad", 3200); return; }
+    const best = Math.max(...cfg.ships.filter(q => q.p <= cfg.cash).map(q => q.p)); if (s.p !== best){ SFX.bad(); H.fail(); toast("Çınar: “Bu tekne uzun yola dayanmaz. Paran daha iyisine yetiyor!”", "bad", 3000); return; }
     SFX.win(); await sleep(700); U.close(); res(k); };
   H.redraw = draw; row.append(H.btn); draw(); window.__pz = { buy:k => cv.onpointerdown({ pzx:75 + k * 170, pzy:410 }) }; }); }
 
 /* ---------- walk, run, boot ---------- */
 const WALK4 = { start:[10, .2], npcs:[
-  { id:"nazli", n:"mc/character-female-e", at:[9.4, -.8], face:-.3, lines:[["nazli", "Ben Nazlı, bu limanın ustasıyım. Gemiler telsizle çağırır, biz de tabelalara bakıp rıhtım gösteririz."], ["nazli", "Telsizcimiz Leyla dün gece kayboldu. Sen geldin ya, şimdi telsizci sensin!"]] },
+  { id:"nazli", n:"mc/character-female-e", at:[9.4, -.8], face:-.3, lines:[["nazli", "Ben Nazlı, bu limanın ustasıyım. Gemiler telsizle çağırır, biz de tabelalara bakıp rıhtım gösteririz."], ["nazli", "Telsizcimiz Piraye dün gece kayboldu. Sen geldin ya, şimdi telsizci sensin!"]] },
   { id:"riza", n:"mc/character-male-c", at:[7.2, -1.1], face:.3, lines:[["riza", "Ben Rıza. Kırk yıl bu telsizin başında oturdum. Gözüm kartal, kulağım kaplumbağa."], ["riza", "Son günlerde telsizde tuhaf cızırtılar var. Sanki biri sayıları kemiriyor."]] },
   { id:"hasan", n:"mc/character-male-g", at:[4.8, -1.3], face:.5, lines:[["hasan", "Ben Hasan, limanın tabelalarını ben boyarım. Her rıhtımın kapasitesi tabelada yazar."], ["hasan", "Ama tahtada yer az. Koca bir gemi gelirse ne yaparız, bilmem."]] }],
   obj:"Fener Limanı’nda dolaş", book:["Fener Limanı’nda", ["Nazlı Usta (iskelede)", "Rıza Dede (telsiz kulesinin önünde)", "Boyacı Hasan (batıda)"]],
@@ -157,12 +157,12 @@ async function run4(){
         ships:[{ n:"Amiral", load:320000900000, col:"#1f4e8c" }, { n:"Bereket", load:15003000040, col:"#c8921a" }, { n:"Başak", load:4200700000, col:"#2f8f4e" }, { n:"Değirmen", load:899999999, col:"#7a4e2a" }],
         exact:(s, d, SH) => { const fits = [400000000000, 20000000000, 5000000000, 900000000].filter(c => c >= s.load); return d.cap === Math.min(...fits); }, exactMsg:"Bu gemi daha küçük bir rıhtıma sığıyor. Büyük rıhtımı büyük gemiye bırak!" });
       await talk("nazli", "Bölük bölük karşılaştırdın. Liman hiç bu kadar düzenli olmamıştı!"); },
-    async () => { await talkAll([["saadet", "Hoş geldin yavrum! Ben Saadet, Martı Yuvası pansiyonunun sahibiyim. Ben bulmacaya bayılırım; çözdüğün her bulmaca için odan benden indirimli!"]]); setObj("Saadet’in bulmacaları");
-      await boardSheet({ title:"Saadet’in bulmacaları", text:"Saadet Hanım’ın aklındaki sayıyı tahtaya yaz.", cols:12, msgs:[
-        { from:"Saadet Hanım", say:"Aklımda dokuz basamaklı bir sayı var. Milyonlar bölüğünde üç yüz beş var, binler bölüğü bomboş, birler bölüğünde yedi var.", n:305000007 },
-        { from:"Saadet Hanım", say:"Yedi basamaklı en büyük sayıyı yaz bakalım!", n:9999999, after:async () => { await talk("saadet", "Bir eklesem sekiz basamaklı en küçük sayı olur: on milyon!"); } },
-        { from:"Saadet Hanım", say:"Kasamın şifresi: on iki milyar kırk milyon dokuz.", n:12040000009, after:async () => { await talk("saadet", "Klik! Kasa açıldı. Vay be, kafana sağlık!"); } }] }); },
-    async () => { await talkAll([["nazli", "Liman yeniden güvende! Kasan da epey doldu: 2 750 000 akçe. Haydi tersaneye, Ferit Usta seni bekliyor."], ["ferit", "Hoş geldin! Gemilerim evladım gibidir ama iyi birine satarım. Fiyatlar tabelada."]]); setObj("Uzun yola gemi");
+    async () => { await talkAll([["saadet", "Hoş geldin yavrum! Ben Lale, Martı Yuvası pansiyonunun sahibiyim. Ben bulmacaya bayılırım; çözdüğün her bulmaca için odan benden indirimli!"]]); setObj("Lale’nin bulmacaları");
+      await boardSheet({ title:"Lale’nin bulmacaları", text:"Lale Hanım’ın aklındaki sayıyı tahtaya yaz.", cols:12, msgs:[
+        { from:"Lale Hanım", say:"Aklımda dokuz basamaklı bir sayı var. Milyonlar bölüğünde üç yüz beş var, binler bölüğü bomboş, birler bölüğünde yedi var.", n:305000007 },
+        { from:"Lale Hanım", say:"Yedi basamaklı en büyük sayıyı yaz bakalım!", n:9999999, after:async () => { await talk("saadet", "Bir eklesem sekiz basamaklı en küçük sayı olur: on milyon!"); } },
+        { from:"Lale Hanım", say:"Kasamın şifresi: on iki milyar kırk milyon dokuz.", n:12040000009, after:async () => { await talk("saadet", "Klik! Kasa açıldı. Vay be, kafana sağlık!"); } }] }); },
+    async () => { await talkAll([["nazli", "Liman yeniden güvende! Kasan da epey doldu: 2 750 000 akçe. Haydi tersaneye, Çınar Usta seni bekliyor."], ["ferit", "Hoş geldin! Gemilerim evladım gibidir ama iyi birine satarım. Fiyatlar tabelada."]]); setObj("Uzun yola gemi");
       await yardSheet({ cash:2750000, text:"Kasan neye yetiyor? Parasını ödeyebildiğin en büyük gemiyi seç.", ships:[{ n:"Fırtına", p:3100000, d:"çok hızlı", col:"#1f4e8c" }, { n:"Kırlangıç", p:2705000, d:"sağlam, geniş", col:"#2f8f4e" }, { n:"Ceviz Kabuğu", p:950000, d:"küçük, eski", col:"#7a4e2a" }, { n:"Martı", p:2075000, d:"orta boy", col:"#c8921a" }] });
       await talk("ferit", "Hmm… Zor bir pazarlıkçısın. Kırlangıç artık senin! Uzun yolda seni yarı yolda bırakmaz."); },
     async () => { await talkAll([["riza", "Bozuk mesajları tek tek inceledim. Hepsi aynı yerden gelmiş: eski fenerden! Hırsız bunca zaman burnumuzun dibinde oturmuş, telsizimizi dinliyormuş."], ["nazli", "Gece fenere çıkalım. Ama önce hırsızın son mesajını çöz."]]); setObj("Eski fenerdeki sır");
@@ -170,7 +170,7 @@ async function run4(){
       let th; await seaScene(() => { nightTarget = .7; th = boatObj("pk/ship-pirate-small", 7, "#1d1a2e", true); th.position.copy(W(14.5, 9.8)); th.rotation.y = .5; shot(Wv(12, 4, 8), Wv(14.5, 10, 2)); },
         async () => { SFX.bell(); await talk("hasan", "Bakın! Fenerin arkasından kara yelkenli bir tekne kaçıyor!"); await talk("algo", "Yakalayın! Yani… siz yakalayın, ben buradan bağırırım."); const s = sail(th, [{ x:14.5, y:9.8 }, { x:16, y:12 }, { x:17, y:14.5 }], 9); await s; }, 400);
       if (th) sScene.remove(th); nightTarget = 0; MUSIC.play("table");
-      await talkAll([["leyla", "Sonunda! Ben Leyla. O sıfır düşmanı beni üç gündür fenere kilitlemişti. Bozuk mesajlarını yakaladığınızı duyunca paniğe kapılıp kaçtı."], ["leyla", "Kaçarken bunu düşürdü: “Pazar Adası’nda sayılar daha da karışacak. İmza: S. H.”"]]); }
+      await talkAll([["leyla", "Sonunda! Ben Piraye. O sıfır düşmanı beni üç gündür fenere kilitlemişti. Bozuk mesajlarını yakaladığınızı duyunca paniğe kapılıp kaçtı."], ["leyla", "Kaçarken bunu düşürdü: “Pazar Adası’nda sayılar daha da karışacak. İmza: S. H.”"]]); }
   ];
   for (let i = start; i < steps.length; i++){ $("#hintslot").innerHTML = "";
     if (i === start && window.__resumeSub){ RESUME_SUB = window.__resumeSub; window.__resumeSub = 0; } else SAVE.sub = 0;

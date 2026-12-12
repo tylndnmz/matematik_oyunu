@@ -21,9 +21,9 @@ fetch(typeof ISLAND !== "undefined" && ISLAND === 4 ? "voices/fener.json" : type
 const normK = t => String(t).replace(/[.,!?:;…“”"‘’'()]/g, " ").replace(/\s+/g, " ").trim();
 const PEOPLE = {
   narr:{ n:"", av:"📖", pitch:1, rate:1 },
-  meryem:{ n:"Meryem", rl:"Haritacılar loncasının başı", av:"🗺️", pitch:1.1, rate:1 },
+  meryem:{ n:"Zeynep", rl:"Haritacılar loncasının başı", av:"🗺️", pitch:1.1, rate:1 },
   algo:{ n:"Algo", rl:"Harezmi’nin mekanik papağanı", av:"🦜", pitch:1.6, rate:1.08, key:"basamak" },
-  yusuf:{ n:"Yusuf Kaptan", rl:"Posta teknesinin kaptanı", av:"⚓", pitch:.75, rate:.95 },
+  yusuf:{ n:"Deniz Kaptan", rl:"Posta teknesinin kaptanı", av:"⚓", pitch:.75, rate:.95 },
   ben:{ n:"Ben", av:"🧒", pitch:1.2, rate:1 }
 };
 let curAudio = null, trVoice = null;

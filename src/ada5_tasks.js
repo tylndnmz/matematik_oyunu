@@ -1,9 +1,9 @@
 /* ===================================================================================
    ISLAND 5 · PAZAR ADASI (İŞLEMLER) — story and tasks
    =================================================================================== */
-PEOPLE.bekir = { n:"Sarraf Bekir", rl:"Büyük Pazar’ın sarrafı", av:"🪙", pitch:.8, rate:.96 };
-PEOPLE.selma = { n:"Kâhya Selma", rl:"Pazarın kâhyası", av:"📒", pitch:1.1, rate:1.02 };
-PEOPLE.cemil = { n:"Kayıkçı Cemil", rl:"İskelenin kayıkçısı", av:"🛶", pitch:.85, rate:1.04 };
+PEOPLE.bekir = { n:"Sarraf Efe", rl:"Büyük Pazar’ın sarrafı", av:"🪙", pitch:.8, rate:.96 };
+PEOPLE.selma = { n:"Kâhya Derya", rl:"Pazarın kâhyası", av:"📒", pitch:1.1, rate:1.02 };
+PEOPLE.cemil = { n:"Kayıkçı Bulut", rl:"İskelenin kayıkçısı", av:"🛶", pitch:.85, rate:1.04 };
 const DEN = [1000, 100, 10, 1], DNM = ["altın", "gümüş", "bakır", "pul"], DCL = [["#c8921a", "#f4d061"], ["#8f979f", "#e3e8ec"], ["#a5582a", "#e39a62"], ["#6d5238", "#a88a66"]];
 const cVal = c => c.reduce((s, k, i) => s + k * DEN[i], 0), cOf = n => DEN.map(d => Math.floor(n / d) % 10);
 function coinD(x, cx, cy, i, r = 15){ x.fillStyle = DCL[i][0]; x.beginPath(); x.ellipse(cx, cy + 2, r, r * .45, 0, 0, 7); x.fill(); x.fillStyle = DCL[i][1]; x.beginPath(); x.ellipse(cx, cy, r, r * .45, 0, 0, 7); x.fill(); x.strokeStyle = "rgba(60,35,10,.55)"; x.lineWidth = 1.2; x.stroke(); }
@@ -245,10 +245,10 @@ function ledgerSheet(){ return lockSheet({ title:"Sahte defter", text:"Hırsız�
 
 /* ---------- walk, run, boot ---------- */
 const WALK5 = { start:[10, .2], npcs:[
-  { id:"bekir", n:"mc/character-male-e", at:[7.6, -.95], face:.2, lines:[["bekir", "Ben Bekir, bu pazarın sarrafıyım. Bütün paralar elimden geçer; altın, gümüş, bakır, pul."], ["bekir", "Dün gece biri defterlerimi karıştırmış. Kâğıtlarda sayılar tutmuyor."]] },
-  { id:"selma", n:"mc/character-female-b", at:[11.6, -1.25], face:-.4, lines:[["selma", "Ben Selma, pazarın kâhyası. Kim ne satar, ne zaman gelir, hepsi defterimde."], ["selma", "Vapurlar, panayır günleri, kavanoz rafları… Bugün işim başımdan aşkın. Yardım eder misin?"]] },
-  { id:"cemil", n:"mc/character-male-f", at:[4.6, -1.4], face:.5, lines:[["cemil", "Ben Cemil, iskelenin kayıkçısı. Kara yelkenliyi ben de gördüm."], ["cemil", "Kayığıma binmek isteyen bir adam “bana tam kese lazım, kalan pullar sizin olsun” dedi. Garip adam."]] }],
-  obj:"Büyük Pazar’da dolaş", book:["Büyük Pazar’da", ["Sarraf Bekir (hanın önünde)", "Kâhya Selma (doğu tezgâhları)", "Kayıkçı Cemil (batıda)"]],
+  { id:"bekir", n:"mc/character-male-e", at:[7.6, -.95], face:.2, lines:[["bekir", "Ben Efe, bu pazarın sarrafıyım. Bütün paralar elimden geçer; altın, gümüş, bakır, pul."], ["bekir", "Dün gece biri defterlerimi karıştırmış. Kâğıtlarda sayılar tutmuyor."]] },
+  { id:"selma", n:"mc/character-female-b", at:[11.6, -1.25], face:-.4, lines:[["selma", "Ben Derya, pazarın kâhyası. Kim ne satar, ne zaman gelir, hepsi defterimde."], ["selma", "Vapurlar, panayır günleri, kavanoz rafları… Bugün işim başımdan aşkın. Yardım eder misin?"]] },
+  { id:"cemil", n:"mc/character-male-f", at:[4.6, -1.4], face:.5, lines:[["cemil", "Ben Bulut, iskelenin kayıkçısı. Kara yelkenliyi ben de gördüm."], ["cemil", "Kayığıma binmek isteyen bir adam “bana tam kese lazım, kalan pullar sizin olsun” dedi. Garip adam."]] }],
+  obj:"Büyük Pazar’da dolaş", book:["Büyük Pazar’da", ["Sarraf Efe (hanın önünde)", "Kâhya Derya (doğu tezgâhları)", "Kayıkçı Bulut (batıda)"]],
   intro:[["yusuf", "Ben mallarımızı indireyim. Sen pazara dal, kulağını dört aç."], ["algo", "Kavun, peynir, balık… Burnum çıldırdı! Ama önce iş."]],
   outro:[["algo", "Karışan defterler, kayıkta tuhaf bir adam… Hırsız buradan da geçmiş!"], ["selma", "Önce pazarın işlerini yoluna koyalım. Bir şey kaçırdıysa, sayılar ele verir."]] };
 async function arrival5(){ await seaScene(() => { const b = boatObj("pk/ship-medium", 8.5, "#2F7DD1", true); SEA.arr = b; b.position.copy(W(9, 15)); shot(Wv(6, 2.5, 8), Wv(9, 7, 4)); },
@@ -278,7 +278,7 @@ async function run5(){
       await talk("bekir", "Dördü de açıldı! Bağıntıyı bilen, kemirilmiş sayıyı da bulur."); },
     async () => { await talkAll([["cemil", "Panayır için karşı adaya yolcu taşıyacağım. Kayığım on iki kişilik. Kaç sefer yapmalıyım?"]]); setObj("Kayıkları ayarla");
       await boatSheet([
-        { t:"230 yolcu var, her kayık 12 kişi alıyor. Cemil hesapladı: 230 ÷ 12 = 19, kalan 2.", total:230, cap:12, unit:"yolcu", vessel:"Kayık", few:"İki yolcu iskelede kaldı! Kalan varsa onlar için de bir kayık gerekir.", many:"Bir kayık bomboş gitti. Cemil boşuna kürek çekti!", hints:[{ t:"19 kayık dolu gider, kalan 2 kişi için bir kayık daha: 19 + 1." }], after:async () => { await pageCard("Kalan varsa bir kap daha", "Nesnelerin hepsi eş kaplara yerleştirilirken kalan varsa gereken en az kap sayısı bölümden bir fazladır."); } },
+        { t:"230 yolcu var, her kayık 12 kişi alıyor. Bulut hesapladı: 230 ÷ 12 = 19, kalan 2.", total:230, cap:12, unit:"yolcu", vessel:"Kayık", few:"İki yolcu iskelede kaldı! Kalan varsa onlar için de bir kayık gerekir.", many:"Bir kayık bomboş gitti. Bulut boşuna kürek çekti!", hints:[{ t:"19 kayık dolu gider, kalan 2 kişi için bir kayık daha: 19 + 1." }], after:async () => { await pageCard("Kalan varsa bir kap daha", "Nesnelerin hepsi eş kaplara yerleştirilirken kalan varsa gereken en az kap sayısı bölümden bir fazladır."); } },
         { t:"1 000 balık 45’lik sepetlere konacak. 1 000 ÷ 45 = 22, kalan 10. Kaç sepet gerekir?", total:1000, cap:45, unit:"balık", vessel:"Sepet", col:"#7aa7c7", few:"On balık açıkta kaldı, güneşte bozulacak!", many:"Bir sepet boş kaldı.", hints:[{ t:"22 sepet dolar, 10 balık için bir sepet daha." }] },
         { t:"746 kavun 32’lik kasalara konacak. Bu sefer bölmeyi sen yap!", total:746, cap:32, unit:"kavun", vessel:"Kasa", col:"#b5c75a", few:"Bazı kavunlar yerde kaldı!", many:"Bir kasa boş gitti.", before:async () => { const r = await divSheet({ title:"Kavunlar", text:"746 kavunu 32 kasaya eşit dağıt: her kasaya kaç düşer, kaç artar?", total:746, n:32, bagName:"kasa", bagUnit:"kasaya" }); await talk("cemil", `Her kasaya ${r.q} kavun, ${r.r} kavun artıyor. Peki kaç kasa lazım?`); } }]); },
     async () => { await talkAll([["bekir", "Saatim bozuk, sadece dakika sayıyor! Kum saatleriyle süreleri saate, güne, haftaya çevirelim."]]); setObj("Süreleri çevir");
@@ -299,7 +299,7 @@ async function run5(){
         { t:"Gemi 25 Haziran’da yola çıktı, 9 Eylül’de döndü. Kaç gün yolda kaldı?", s:[25, 5], e:[9, 8] }]); },
     async () => { await talkAll([["bekir", "Bu han benim dedemden kalma. Kapısında kuruluş tarihi yazıyor. Kaç yaşında, merak ettin mi?"]]); setObj("Hanın yaşı");
       await ageSheet([{ t:"Han 14 Mart 2019’da yeniden açıldı. Bugün 9 Haziran 2026.", s:[14, 2, 2019], e:[9, 5, 2026], after:async () => { await pageCard("Yıl, ay, gün", "İki tarih arasındaki süre: başlangıç tarihine, bitişi geçmeden sırayla tam yıllar, tam aylar ve kalan günler eklenerek bulunur."); } },
-        { t:"Kayıkçı Cemil’in kayığı 20 Ekim 2023’te suya indi. Bugün 9 Haziran 2026.", s:[20, 9, 2023], e:[9, 5, 2026] }]); },
+        { t:"Kayıkçı Bulut’un kayığı 20 Ekim 2023’te suya indi. Bugün 9 Haziran 2026.", s:[20, 9, 2023], e:[9, 5, 2026] }]); },
     async () => { await talkAll([["selma", "Gemimize zeytinyağı lazım. Üç tezgâh var, üçü de “en ucuz bende” diyor."]]); setObj("En hesaplı zeytinyağı");
       await oilSheet({ stalls:[{ n:"Ayşe Hanım", q:3, p:84 }, { n:"Hasan Usta", q:5, p:135 }, { n:"Nuri Efendi", q:4, p:104 }] });
       await pageCard("Hesaplı paket", "Aynı ürünün farklı paketlerinden birim fiyatı düşük olan, fiyat bakımından daha ekonomiktir.");
@@ -307,7 +307,7 @@ async function run5(){
         { lines:["Bir şişe 26 sikke. 7 şişe aldık.", "Toplam fiyat: ? sikke"], tiles:[26, 7, "×", "÷", "+"], ans:182, hints:[{ t:"Toplam fiyat = miktar × birim fiyat." }] },
         { lines:["Bir müşteri 312 sikke ödedi. Bir şişe 26 sikke.", "Kaç şişe aldı? ? şişe"], tiles:[312, 26, "×", "÷", "−"], ans:12, hints:[{ t:"Miktar = toplam fiyat ÷ birim fiyat." }] },
         { lines:["Peynir tezgâhı: 15 kalıp peynir 975 sikke.", "Bir kalıp: ? sikke"], tiles:[975, 15, "×", "÷", "+"], ans:65, hints:[{ t:"Birim fiyat = toplam fiyat ÷ miktar." }] }] }); },
-    async () => { await talkAll([["narr", "Akşamüstü Bekir’in tezgâhının altında yabancı bir defter bulundu. Kapağında yine o iki harf: S. H."], ["bekir", "Bu hırsızın hesap defteri! Satırlardan biri sahte, eminim."]]); setObj("Sahte satırı bul"); await ledgerSheet();
+    async () => { await talkAll([["narr", "Akşamüstü Efe’nin tezgâhının altında yabancı bir defter bulundu. Kapağında yine o iki harf: S. H."], ["bekir", "Bu hırsızın hesap defteri! Satırlardan biri sahte, eminim."]]); setObj("Sahte satırı bul"); await ledgerSheet();
       let th; await seaScene(() => { nightTarget = .5; th = boatObj("pk/ship-pirate-small", 7, "#1d1a2e", true); th.position.copy(W(12, 4)); th.rotation.y = .5; shot(Wv(9, -1, 7), Wv(12, 4, 1)); },
         async () => { await talk("cemil", "İşte kara yelkenli! Liman ağzından süzülüyor."); const s = sail(th, [{ x:12, y:4 }, { x:14, y:8 }, { x:16, y:13 }], 9); await talk("narr", "Rüzgâr kara yelkenliyi kuzeye taşıdı. Arkasında suyun üstünde beyaz bir iz bıraktı: tuz."); await s; }, 400);
       if (th) sScene.remove(th); nightTarget = 0; }

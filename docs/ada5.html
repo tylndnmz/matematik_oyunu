@@ -1329,9 +1329,9 @@ fetch(typeof ISLAND !== "undefined" && ISLAND === 4 ? "voices/fener.json" : type
 const normK = t => String(t).replace(/[.,!?:;…“”"‘’'()]/g, " ").replace(/\s+/g, " ").trim();
 const PEOPLE = {
   narr:{ n:"", av:"📖", pitch:1, rate:1 },
-  meryem:{ n:"Meryem", rl:"Haritacılar loncasının başı", av:"🗺️", pitch:1.1, rate:1 },
+  meryem:{ n:"Zeynep", rl:"Haritacılar loncasının başı", av:"🗺️", pitch:1.1, rate:1 },
   algo:{ n:"Algo", rl:"Harezmi’nin mekanik papağanı", av:"🦜", pitch:1.6, rate:1.08, key:"basamak" },
-  yusuf:{ n:"Yusuf Kaptan", rl:"Posta teknesinin kaptanı", av:"⚓", pitch:.75, rate:.95 },
+  yusuf:{ n:"Deniz Kaptan", rl:"Posta teknesinin kaptanı", av:"⚓", pitch:.75, rate:.95 },
   ben:{ n:"Ben", av:"🧒", pitch:1.2, rate:1 }
 };
 let curAudio = null, trVoice = null;
@@ -1384,9 +1384,9 @@ $("#sound").onclick = () => { muted = !muted; $("#sound").textContent = muted ? 
 
 
 PEOPLE.ben = { n:"Ben", av:"🧒", pitch:1.2, rate:1 };
-PEOPLE.rifat = { n:"Balıkçı Rıfat", rl:"Ağları rıhtımda", av:"🎣", pitch:.85, rate:.98 };
-PEOPLE.nesrin = { n:"Fırıncı Nesrin", rl:"Kasabanın fırıncısı", av:"🥖", pitch:1.15, rate:1.03 };
-PEOPLE.husnu = { n:"Hüsnü Dede", rl:"Büyük Fener’in bekçisi", av:"🏮", pitch:.7, rate:.9 };
+PEOPLE.rifat = { n:"Balıkçı Arda", rl:"Ağları rıhtımda", av:"🎣", pitch:.85, rate:.98 };
+PEOPLE.nesrin = { n:"Fırıncı Tülay", rl:"Kasabanın fırıncısı", av:"🥖", pitch:1.15, rate:1.03 };
+PEOPLE.husnu = { n:"Hikmet Dede", rl:"Büyük Fener’in bekçisi", av:"🏮", pitch:.7, rate:.9 };
 { const _b = book, _bn = bookNow;
   book = (title, items, now = 0, note = "") => { _b(title, items, now, note); if (BK.mesh) drawBook3D(); if (title && title !== BK.lastTitle && BK.mesh && innerWidth > 900 && ACTIVE === "table" && !window.__startAt){ BK.lastTitle = title; bookZoom(true); setTimeout(() => { if (BK.zoom) bookZoom(false); }, 2600 / (window.__speed || 1)); } };
   bookNow = (i, note) => { _bn(i, note); if (BK.mesh) drawBook3D(); }; }
@@ -1820,14 +1820,14 @@ async function intro(){
   shot(Wv(9, 1.5, 6), Wv(13.5, 11, 3), false, .8); const thP = sail(th, [{ x:14.5, y:9 }, { x:12, y:13 }, { x:10, y:20 }], 7);
   await talk("yusuf", "Hey evlat, şu kara yelkenliye bak! Güpegündüz, adadan kaçar gibi uzaklaşıyor.");
   await talkAll([["narr", "Kaptan iskeleye atlayıp halatı bağladı. Sonra elimdeki deri defteri fark etti."],
-    ["yusuf", "Ben Yusuf, bu posta teknesinin kaptanıyım. Yol boyunca o deri deftere gömülüp durdun. Nedir o öyle?"],
+    ["yusuf", "Ben Deniz, bu posta teknesinin kaptanıyım. Yol boyunca o deri deftere gömülüp durdun. Nedir o öyle?"],
     ["narr", "Defteri açıp katlanmış haritayı gösterdim. Kaptan sayfaya uzun uzun baktı, sonra kaşları havaya kalktı."],
-    ["yusuf", "Bu, Harezmi’nin haritası! Böyle bir haritayı okuyabilecek tek kişi loncanın başı Meryem’dir. Gel evlat, seni loncaya götüreyim."]]);
+    ["yusuf", "Bu, Harezmi’nin haritası! Böyle bir haritayı okuyabilecek tek kişi loncanın başı Zeynep’tir. Gel evlat, seni loncaya götüreyim."]]);
   thP.then(() => sScene.remove(th));
   const hh = () => IS.hallHero && IS.hallHero[PLAYER.h];
   await vista("C", [
     ["narr", "Haritacılar loncasının büyük salonunda, pencerenin önünde kocaman bir masa vardı. Masanın üstünde pirinç pergeller, cetveller, mürekkep hokkaları.", [[0, 2.5, 4.1], [0, 1.4, -3]], () => { if (IS.hallMeryem){ IS.hallMeryem.position.set(.9, 0, -3.65); IS.hallMeryem.rotation.y = -.15; } if (IS.hallYusuf){ IS.hallYusuf.position.set(3.1, 0, -1.4); IS.hallYusuf.rotation.y = -1.2; } if (IS.hallRulers) IS.hallRulers.forEach(r => r.visible = true); if (hh()){ hh().position.set(-.2, 0, 3.4); walkTo(hh(), -.6, -.9, 5200); } setTimeout(() => icam(hc([.5, 1.55, .9]), hc([-.1, .75, -2.6]), false, .3), 900); }],
-    ["meryem", "Hoş geldin! Ben Meryem, bu loncada çalışıyorum. Harezmi’nin haritası sende mi? Aç bakalım masaya.", [[-.9, 1.3, -.2], [.9, 1.0, -3.65]], () => { if (hh()){ hh().position.set(-.6, 0, -.9); hh().rotation.y = Math.PI * .9; } anim(IS.hallMeryem, "emote-yes"); }],
+    ["meryem", "Hoş geldin! Ben Zeynep, bu loncada çalışıyorum. Harezmi’nin haritası sende mi? Aç bakalım masaya.", [[-.9, 1.3, -.2], [.9, 1.0, -3.65]], () => { if (hh()){ hh().position.set(-.6, 0, -.9); hh().rotation.y = Math.PI * .9; } anim(IS.hallMeryem, "emote-yes"); }],
     ["meryem", "Eyvah. Biri limanların yerini kazıyıp silmiş!", [[-.15, 2.35, -1.55], [-.15, .72, -2.6], true, .6], () => anim(IS.hallMeryem, "emote-no")],
     ["algo", "Silmiş mi? Kim siler ki bir haritayı? Ayıp!", [[-1.5, 1.35, -.9], [-2.3, 1.3, -2.0]], () => tween(700, k => IS.hallAlgo.position.y = 1.12 + Math.abs(Math.sin(k * 9)) * .06 * (1 - k))],
     ["meryem", "Kim olacak, tabii ki Sıfır Hırsızı. Dün gece loncaya girmiş, az önce de kara yelkenlisiyle kaçtı. Önce haritalardan noktaları siler, sonra sayılardan sıfırları.", [[-.3, 1.35, -1.1], [.25, 1.55, -4.6]], () => anim(IS.hallMeryem, "idle")],
@@ -1858,8 +1858,8 @@ async function run(){ if (ISLAND === 4) return run4(); if (ISLAND === 6) return 
   const steps = [async () => { await g1(); await talk("meryem", "Haritadaki her liman bir noktayla gösterilmiş. Nokta bir konum gösterir; büyüklüğü yoktur. Ne kadar küçük ya da büyük çizersen çiz, yalnızca bir yeri gösterir."); }, walkScene, g2a,
     async () => { await seaScene(() => { fogTarget = 1; nightTarget = .45; shot(Wv(2.5, 1.6, 7), Wv(4, 6, 6)); }, async () => { await talk("narr", "Akşamüstü sis çöktü. Telsizden balıkçıların sesi geliyordu: üç tekne yolunu kaybetmişti."); }, 200);
       const p = g2b(); await talkAll([["meryem", "Telsizden yerlerini söylediler, ben de haritaya işaretliyorum."]]); TASK.setTokens(); await sleep(700);
-      await talk("meryem", "Büyük Fener’in ışığı fenerden başlar ve hiç bitmeden gider. Hüsnü Dede buna \"ışın\" diyor, güzel isim. Cetveli kullanarak fenerden teknelere doğru bir ışın çek!"); return p; },
-    async () => { await seaScene(() => { buildNightStars(); nightTarget = 1; fogTarget = 0; fogNow = 0; nightNow = .9; SKYSTARS.material.opacity = 1; SKYSTARS.userData.pol.material.opacity = 1; shot(Wv(14, -6.5, 5), Wv(8.5, -1.6, 3)); shot(Wv(13, -5.5, 4.2), Wv(8.5, -1.6, 7), false, .2); }, async () => { await talk("narr", "Sis dağıldığında gökyüzü yıldızlarla doldu. Hüsnü Dede bizi loncanın çatısına çağırdı."); }, 300);
+      await talk("meryem", "Büyük Fener’in ışığı fenerden başlar ve hiç bitmeden gider. Hikmet Dede buna \"ışın\" diyor, güzel isim. Cetveli kullanarak fenerden teknelere doğru bir ışın çek!"); return p; },
+    async () => { await seaScene(() => { buildNightStars(); nightTarget = 1; fogTarget = 0; fogNow = 0; nightNow = .9; SKYSTARS.material.opacity = 1; SKYSTARS.userData.pol.material.opacity = 1; shot(Wv(14, -6.5, 5), Wv(8.5, -1.6, 3)); shot(Wv(13, -5.5, 4.2), Wv(8.5, -1.6, 7), false, .2); }, async () => { await talk("narr", "Sis dağıldığında gökyüzü yıldızlarla doldu. Hikmet Dede bizi loncanın çatısına çağırdı."); }, 300);
       SKYSTARS.material.opacity = 0; SKYSTARS.userData.pol.material.opacity = 0; nightTarget = 0; nightNow = 0;
       await talkAll([["husnu", "Haritacı dediğin gökyüzünü de okur. Masaya gökyüzü haritasını serdim; Büyük Ayı’yı bul bakalım."]]); return starNight(); },
     async () => { const p = g3(); await talk("meryem", "Kötü bir haberim var: kanalların çizgileri de silinmiş. Neyse ki yolların üstündeki 2 şamandıranın konumu belli. Bu iki şamandıradan yalnız bir kanal geçer."); return p; },
@@ -2459,7 +2459,7 @@ function buildHall(){
   /* carpet, plants, couch, door */
   iprop("hi/Carpet_1", .04, 0, 1.4, Math.PI / 2, G); iprop("hi/Houseplant_3", 1.0, -5.4, -3.9, 0, G); iprop("hi/Houseplant_3", 1.0, 5.4, 3.9, 0, G); iprop("hi/Light_Floor2", 1.6, 5.2, 2.9, 0, G);
   { const d = put(new THREE.BoxGeometry(1.2, 2.4, .1), midW, 0, 1.2, 4.45, G); for (let k = -1; k <= 1; k += 2) put(new THREE.BoxGeometry(.5, 1, .02), darkW, k * .27, 1.6, 4.39, G, false); }
-  /* people: Meryem at the table, Yusuf by the shelves, Algo on a brass perch */
+  /* people: Zeynep at the table, Deniz by the shelves, Algo on a brass perch */
   const mk = (n, x, z, ry) => { const o = ichar(n, 1.22); if (!o) return null; withMixer(o, n); o.position.set(x, 0, z); o.rotation.y = ry; G.add(o); anim(o, "idle"); return o; };
   IS.hallMeryem = mk("mc/character-female-d", .9, -3.65, -.15); IS.hallYusuf = mk("mc/character-male-b", 3.1, -1.4, -1.2);
   { const st = new THREE.Group(); st.position.set(-2.3, 0, -2.0); G.add(st); put(new THREE.CylinderGeometry(.03, .04, 1.1, 8), brass, 0, .55, 0, st); put(new THREE.CylinderGeometry(.14, .18, .04, 12), darkW, 0, .02, 0, st); put(new THREE.CylinderGeometry(.012, .012, .3, 6), brass, 0, 1.1, 0, st).rotation.z = Math.PI / 2;
@@ -2845,7 +2845,7 @@ function walkScene(WC){ WC = WC || WALK1; return new Promise(async done => {
   WALK.finish = async () => { WALK.on = false; await talkAll(WC.outro);
     document.body.classList.remove("walking"); MUSIC.play("table"); await toTable(); sScene.remove(WALK.hero); WALK.npcs.forEach(n => { if (n.o) sScene.remove(n.o); sScene.remove(n.b); }); WALK.hero = null; if (ALGO.o) ALGO.o.visible = false; done(); };
 }); }
-const WALK1 = { get npcs(){ return NPCS_T; }, obj:"Kasabada hırsızı soruştur", book:["Kasabalıyla konuş", ["Balıkçı Rıfat (rıhtımda)", "Fırıncı Nesrin (çarşıda)", "Hüsnü Dede (batı kıyısında)"]],
+const WALK1 = { get npcs(){ return NPCS_T; }, obj:"Kasabada hırsızı soruştur", book:["Kasabalıyla konuş", ["Balıkçı Arda (rıhtımda)", "Fırıncı Tülay (çarşıda)", "Hikmet Dede (batı kıyısında)"]],
   intro:[["meryem", "Rotayı çizmeden önce kasabaya in. Hırsızı gören olmuş mu, bir sor bakalım."], ["algo", "Ünlemli olanlar konuşmak istiyor. Hadi, ayaklarını kullan!"]],
   outro:[["algo", "Üç ipucu topladık: harfli şamandıralar, ucu sonsuza giden bir ok ve çevrilmeye çalışılan bir fener."], ["meryem", "Hepsi haritayla ilgili. Loncaya dönüyoruz; posta teknesinin rotasını çizme zamanı."]] };
 /* tap-to-walk finds its way around houses, stalls, barrels and people (A* on a .6 grid) */
@@ -2910,7 +2910,7 @@ async function symbolTask(){
       ["algo", "Yandık! Hırsız defterin bir sayfasındaki sembolleri karıştırmış. Hangi çizgi hangi sembol, artık belli değil!"],
       ["narr", "Ama bu nasıl olabilirdi? Defter bir an bile elimden çıkmamıştı ki…"],
       ["algo", "Çıktı! Rıhtımda sana çarpan şapkalı adamı unuttun mu? Defteri yerden o aldı, sayfalarını da o karıştırdı!"],
-      ["narr", "Şapkası gözüne kadar inikti… Tıpkı Fırıncı Nesrin’in anlattığı adam gibi!"],
+      ["narr", "Şapkası gözüne kadar inikti… Tıpkı Fırıncı Tülay’ın anlattığı adam gibi!"],
       ["meryem", "Demek Sıfır Hırsızı’yla burun buruna gelmişsin. O birkaç saniye ona yetmiş. Üzülme, sembolleri birlikte yerine koyacağız."]]); TASK && TASK.finish(); } };
   const wrongKind = (want, got) => got === "seg" ? `Bu bir doğru parçası oldu: iki ucu da kapalı. ${want === "line" ? "Sembolün üstünde çift yönlü ok var; doğru iki yana da sonsuza gider." : "Sembolde sağda parantez yok; o taraf sonsuza gitmeli."}`
     : got === "line" ? `Bu bir doğru oldu: iki yana da sonsuza gidiyor. ${want === "seg" ? "Köşeli parantez iki tarafta da var; iki ucu da kapalı olmalı." : "Solda köşeli parantez var; o taraf kapalı olmalı."}`
@@ -3297,8 +3297,8 @@ function thiefNight(){
   const T = { x:6, y:10.5 }; const d1 = { x:T.x - P.F1.x, y:T.y - P.F1.y }, d2 = { x:T.x - P.F2.x, y:T.y - P.F2.y };
   const n1 = Math.hypot(d1.x, d1.y), n2 = Math.hypot(d2.x, d2.y);
   const s1 = temp(seg(P.F1, { x:P.F1.x + d1.x / n1 * 1.8, y:P.F1.y + d1.y / n1 * 1.8 }, COL.red, "seg", { dash:[10, 8], noDots:true, w:5 })), s2 = temp(seg(P.F2, { x:P.F2.x + d2.x / n2 * 1.8, y:P.F2.y + d2.y / n2 * 1.8 }, COL.red, "seg", { dash:[10, 8], noDots:true, w:5 }));
-  temp(txt("Hüsnü Dede’nin gördüğü yön", P.F1.x - 1.2, P.F1.y + 2.3, { size:34, color:COL.red })); temp(txt("Kuzey Fener’den görülen yön", P.F2.x - 1.6, P.F2.y + 1.2, { size:34, color:COL.red }));
-  book("Hırsızın gecesi", ["Büyük Fener’den, Hüsnü Dede’nin gördüğü yöne ışın çek.", "Kuzey Fener’den de görülen yöne ışın çek.", "İki ışının buluştuğu yeri işaretle."], 0, "Hırsız iki ışının da üstündeyse, tam ikisinin kesiştiği yerdedir.");
+  temp(txt("Hikmet Dede’nin gördüğü yön", P.F1.x - 1.2, P.F1.y + 2.3, { size:34, color:COL.red })); temp(txt("Kuzey Fener’den görülen yön", P.F2.x - 1.6, P.F2.y + 1.2, { size:34, color:COL.red }));
+  book("Hırsızın gecesi", ["Büyük Fener’den, Hikmet Dede’nin gördüğü yöne ışın çek.", "Kuzey Fener’den de görülen yöne ışın çek.", "İki ışının buluştuğu yeri işaretle."], 0, "Hırsız iki ışının da üstündeyse, tam ikisinin kesiştiği yerdedir.");
   setObj("Kara yelkenliyi iki ışınla yakala"); allow(["ruler"], ["ray"], "ruler"); MUSIC.play("night"); TOOLS.mode = "ray"; selectTool("ruler");
   const got = { F1:null, F2:null }; let stage = 0;
   const ang = (u, v) => Math.abs(Math.atan2(u.x * v.y - u.y * v.x, u.x * v.x + u.y * v.y)) * 180 / Math.PI;
@@ -3323,7 +3323,7 @@ function thiefNight(){
           const pg = new THREE.Mesh(new THREE.PlaneGeometry(.8, 1.1), new THREE.MeshStandardMaterial({ color:C("#efe0bb"), side:THREE.DoubleSide })); pg.rotation.x = -Math.PI / 2; pg.position.copy(W(T.x + .2, T.y - .1, .15)); sScene.add(pg); SEA.page = pg;
           await talk("yusuf", "Kaçıyor! Ama bak, kaçarken bir şey düşürdü. Suyun üstünde bir kâğıt yüzüyor!"); await sail0; }, 500);
       sScene.remove(th); sScene.remove(b1); sScene.remove(b2); if (SEA.page) sScene.remove(SEA.page); SKYSTARS.material.opacity = 0; nightTarget = 0; fogTarget = 0;
-      await talkAll([["narr", "Yusuf Kaptan sandalla gidip kâğıdı sudan çıkardı. Harezmi’nin defterinden koparılmış bir sayfaydı."], ["algo", "Hırsız haritadan son noktayı da kazımış. Ama bu sayfada Harezmi’nin el yazısıyla bir not var!"]]);
+      await talkAll([["narr", "Deniz Kaptan sandalla gidip kâğıdı sudan çıkardı. Harezmi’nin defterinden koparılmış bir sayfaydı."], ["algo", "Hırsız haritadan son noktayı da kazımış. Ama bu sayfada Harezmi’nin el yazısıyla bir not var!"]]);
       MUSIC.play("table"); this.finish(); }
   });
 }
@@ -3567,7 +3567,7 @@ FE.islands = () => { show("islands"); IV.mode = "islands"; const map = $("#imap"
   $("#iback").onclick = () => { UIS.back(); FE.menu(); }; wireButtons($("#islands")); };
 
 /* task select for island 1 */
-const TASKS_4 = ["Telsizci aranıyor (sayı tahtası)", "Fener Limanı", "Hamsi günü (rıhtım tabelaları)", "Tahtada yer kalmadı (milyonlar bölüğü)", "Konserve gemisi (basamak değeri)", "Kayıp sıfırlar", "Tabelayı oku (okunuş)", "Tahıl filosu (milyarlar bölüğü)", "Derin Su Rıhtımı (karşılaştırma)", "Saadet’in bulmacaları", "Ferit’in tersanesi", "Eski Fener"];
+const TASKS_4 = ["Telsizci aranıyor (sayı tahtası)", "Fener Limanı", "Hamsi günü (rıhtım tabelaları)", "Tahtada yer kalmadı (milyonlar bölüğü)", "Konserve gemisi (basamak değeri)", "Kayıp sıfırlar", "Tabelayı oku (okunuş)", "Tahıl filosu (milyarlar bölüğü)", "Derin Su Rıhtımı (karşılaştırma)", "Lale’nin bulmacaları", "Çınar’ın tersanesi", "Eski Fener"];
 const TASKS_5 = ["Sarrafın keseleri (bölme)", "Büyük Pazar", "Kavanoz rafları (çarpma)", "Makbuzun sırrı (bölme bağıntısı)", "Yırtık makbuzlar (bilinmeyeni bulma)", "Kayıkçının sorusu (kalan ve kap sayısı)", "Kum saatleri (süreyi birimlere çevirme)", "Vapur tarifesi (aynı gün süre)", "Gece vapuru (ertesi gün süre)", "Panayır takvimi (iki tarih arası gün)", "Hanın yaşı (yıl, ay, gün)", "Zeytinyağı tezgâhları (birim fiyat)", "Sahte defter"];
 const TASKS_6 = ["Havuzun ipi (çevre)", "Tuzla köyü", "Bütün dikdörtgenler (aynı çevre)", "Hangi taşla ölçelim? (birim kare)", "Kiremit döşeme (alan)", "Uzayan havuz", "Kes ve birleştir", "On iki kiremit (aynı alan)", "İp mi, tuz mu? (aynı çevre)", "Yırtık planlar (bilinmeyen kenar)", "Depo zemini (problem)", "Piksel bayrak", "Hırsızın havuzu"];
 const TASKS_3 = ["Kapının taşları (çokgen)", "Surların planı (köşe, kenar)", "Kule tabanları (iç açı, dış açı)", "Bayrak ipleri (köşegen)", "Ustanın kalıbı (düzgün çokgen)", "Bayrak tezgâhı (üçgen çeşitleri)", "Kırık pencere (180°)", "İkizkenar çatılar", "Petek bulmacası", "Kale şehri", "İp köprüsü (iki çemberle üçgen)", "Hırsızın köşesi (üçgen inşası)"];
@@ -3796,9 +3796,9 @@ function bagD(x, cx, cy, s = 1, col = "#a07448"){ x.save(); x.translate(cx, cy);
 /* ===================================================================================
    ISLAND 5 · PAZAR ADASI (İŞLEMLER) — story and tasks
    =================================================================================== */
-PEOPLE.bekir = { n:"Sarraf Bekir", rl:"Büyük Pazar’ın sarrafı", av:"🪙", pitch:.8, rate:.96 };
-PEOPLE.selma = { n:"Kâhya Selma", rl:"Pazarın kâhyası", av:"📒", pitch:1.1, rate:1.02 };
-PEOPLE.cemil = { n:"Kayıkçı Cemil", rl:"İskelenin kayıkçısı", av:"🛶", pitch:.85, rate:1.04 };
+PEOPLE.bekir = { n:"Sarraf Efe", rl:"Büyük Pazar’ın sarrafı", av:"🪙", pitch:.8, rate:.96 };
+PEOPLE.selma = { n:"Kâhya Derya", rl:"Pazarın kâhyası", av:"📒", pitch:1.1, rate:1.02 };
+PEOPLE.cemil = { n:"Kayıkçı Bulut", rl:"İskelenin kayıkçısı", av:"🛶", pitch:.85, rate:1.04 };
 const DEN = [1000, 100, 10, 1], DNM = ["altın", "gümüş", "bakır", "pul"], DCL = [["#c8921a", "#f4d061"], ["#8f979f", "#e3e8ec"], ["#a5582a", "#e39a62"], ["#6d5238", "#a88a66"]];
 const cVal = c => c.reduce((s, k, i) => s + k * DEN[i], 0), cOf = n => DEN.map(d => Math.floor(n / d) % 10);
 function coinD(x, cx, cy, i, r = 15){ x.fillStyle = DCL[i][0]; x.beginPath(); x.ellipse(cx, cy + 2, r, r * .45, 0, 0, 7); x.fill(); x.fillStyle = DCL[i][1]; x.beginPath(); x.ellipse(cx, cy, r, r * .45, 0, 0, 7); x.fill(); x.strokeStyle = "rgba(60,35,10,.55)"; x.lineWidth = 1.2; x.stroke(); }
@@ -4040,10 +4040,10 @@ function ledgerSheet(){ return lockSheet({ title:"Sahte defter", text:"Hırsız�
 
 /* ---------- walk, run, boot ---------- */
 const WALK5 = { start:[10, .2], npcs:[
-  { id:"bekir", n:"mc/character-male-e", at:[7.6, -.95], face:.2, lines:[["bekir", "Ben Bekir, bu pazarın sarrafıyım. Bütün paralar elimden geçer; altın, gümüş, bakır, pul."], ["bekir", "Dün gece biri defterlerimi karıştırmış. Kâğıtlarda sayılar tutmuyor."]] },
-  { id:"selma", n:"mc/character-female-b", at:[11.6, -1.25], face:-.4, lines:[["selma", "Ben Selma, pazarın kâhyası. Kim ne satar, ne zaman gelir, hepsi defterimde."], ["selma", "Vapurlar, panayır günleri, kavanoz rafları… Bugün işim başımdan aşkın. Yardım eder misin?"]] },
-  { id:"cemil", n:"mc/character-male-f", at:[4.6, -1.4], face:.5, lines:[["cemil", "Ben Cemil, iskelenin kayıkçısı. Kara yelkenliyi ben de gördüm."], ["cemil", "Kayığıma binmek isteyen bir adam “bana tam kese lazım, kalan pullar sizin olsun” dedi. Garip adam."]] }],
-  obj:"Büyük Pazar’da dolaş", book:["Büyük Pazar’da", ["Sarraf Bekir (hanın önünde)", "Kâhya Selma (doğu tezgâhları)", "Kayıkçı Cemil (batıda)"]],
+  { id:"bekir", n:"mc/character-male-e", at:[7.6, -.95], face:.2, lines:[["bekir", "Ben Efe, bu pazarın sarrafıyım. Bütün paralar elimden geçer; altın, gümüş, bakır, pul."], ["bekir", "Dün gece biri defterlerimi karıştırmış. Kâğıtlarda sayılar tutmuyor."]] },
+  { id:"selma", n:"mc/character-female-b", at:[11.6, -1.25], face:-.4, lines:[["selma", "Ben Derya, pazarın kâhyası. Kim ne satar, ne zaman gelir, hepsi defterimde."], ["selma", "Vapurlar, panayır günleri, kavanoz rafları… Bugün işim başımdan aşkın. Yardım eder misin?"]] },
+  { id:"cemil", n:"mc/character-male-f", at:[4.6, -1.4], face:.5, lines:[["cemil", "Ben Bulut, iskelenin kayıkçısı. Kara yelkenliyi ben de gördüm."], ["cemil", "Kayığıma binmek isteyen bir adam “bana tam kese lazım, kalan pullar sizin olsun” dedi. Garip adam."]] }],
+  obj:"Büyük Pazar’da dolaş", book:["Büyük Pazar’da", ["Sarraf Efe (hanın önünde)", "Kâhya Derya (doğu tezgâhları)", "Kayıkçı Bulut (batıda)"]],
   intro:[["yusuf", "Ben mallarımızı indireyim. Sen pazara dal, kulağını dört aç."], ["algo", "Kavun, peynir, balık… Burnum çıldırdı! Ama önce iş."]],
   outro:[["algo", "Karışan defterler, kayıkta tuhaf bir adam… Hırsız buradan da geçmiş!"], ["selma", "Önce pazarın işlerini yoluna koyalım. Bir şey kaçırdıysa, sayılar ele verir."]] };
 async function arrival5(){ await seaScene(() => { const b = boatObj("pk/ship-medium", 8.5, "#2F7DD1", true); SEA.arr = b; b.position.copy(W(9, 15)); shot(Wv(6, 2.5, 8), Wv(9, 7, 4)); },
@@ -4073,7 +4073,7 @@ async function run5(){
       await talk("bekir", "Dördü de açıldı! Bağıntıyı bilen, kemirilmiş sayıyı da bulur."); },
     async () => { await talkAll([["cemil", "Panayır için karşı adaya yolcu taşıyacağım. Kayığım on iki kişilik. Kaç sefer yapmalıyım?"]]); setObj("Kayıkları ayarla");
       await boatSheet([
-        { t:"230 yolcu var, her kayık 12 kişi alıyor. Cemil hesapladı: 230 ÷ 12 = 19, kalan 2.", total:230, cap:12, unit:"yolcu", vessel:"Kayık", few:"İki yolcu iskelede kaldı! Kalan varsa onlar için de bir kayık gerekir.", many:"Bir kayık bomboş gitti. Cemil boşuna kürek çekti!", hints:[{ t:"19 kayık dolu gider, kalan 2 kişi için bir kayık daha: 19 + 1." }], after:async () => { await pageCard("Kalan varsa bir kap daha", "Nesnelerin hepsi eş kaplara yerleştirilirken kalan varsa gereken en az kap sayısı bölümden bir fazladır."); } },
+        { t:"230 yolcu var, her kayık 12 kişi alıyor. Bulut hesapladı: 230 ÷ 12 = 19, kalan 2.", total:230, cap:12, unit:"yolcu", vessel:"Kayık", few:"İki yolcu iskelede kaldı! Kalan varsa onlar için de bir kayık gerekir.", many:"Bir kayık bomboş gitti. Bulut boşuna kürek çekti!", hints:[{ t:"19 kayık dolu gider, kalan 2 kişi için bir kayık daha: 19 + 1." }], after:async () => { await pageCard("Kalan varsa bir kap daha", "Nesnelerin hepsi eş kaplara yerleştirilirken kalan varsa gereken en az kap sayısı bölümden bir fazladır."); } },
         { t:"1 000 balık 45’lik sepetlere konacak. 1 000 ÷ 45 = 22, kalan 10. Kaç sepet gerekir?", total:1000, cap:45, unit:"balık", vessel:"Sepet", col:"#7aa7c7", few:"On balık açıkta kaldı, güneşte bozulacak!", many:"Bir sepet boş kaldı.", hints:[{ t:"22 sepet dolar, 10 balık için bir sepet daha." }] },
         { t:"746 kavun 32’lik kasalara konacak. Bu sefer bölmeyi sen yap!", total:746, cap:32, unit:"kavun", vessel:"Kasa", col:"#b5c75a", few:"Bazı kavunlar yerde kaldı!", many:"Bir kasa boş gitti.", before:async () => { const r = await divSheet({ title:"Kavunlar", text:"746 kavunu 32 kasaya eşit dağıt: her kasaya kaç düşer, kaç artar?", total:746, n:32, bagName:"kasa", bagUnit:"kasaya" }); await talk("cemil", `Her kasaya ${r.q} kavun, ${r.r} kavun artıyor. Peki kaç kasa lazım?`); } }]); },
     async () => { await talkAll([["bekir", "Saatim bozuk, sadece dakika sayıyor! Kum saatleriyle süreleri saate, güne, haftaya çevirelim."]]); setObj("Süreleri çevir");
@@ -4094,7 +4094,7 @@ async function run5(){
         { t:"Gemi 25 Haziran’da yola çıktı, 9 Eylül’de döndü. Kaç gün yolda kaldı?", s:[25, 5], e:[9, 8] }]); },
     async () => { await talkAll([["bekir", "Bu han benim dedemden kalma. Kapısında kuruluş tarihi yazıyor. Kaç yaşında, merak ettin mi?"]]); setObj("Hanın yaşı");
       await ageSheet([{ t:"Han 14 Mart 2019’da yeniden açıldı. Bugün 9 Haziran 2026.", s:[14, 2, 2019], e:[9, 5, 2026], after:async () => { await pageCard("Yıl, ay, gün", "İki tarih arasındaki süre: başlangıç tarihine, bitişi geçmeden sırayla tam yıllar, tam aylar ve kalan günler eklenerek bulunur."); } },
-        { t:"Kayıkçı Cemil’in kayığı 20 Ekim 2023’te suya indi. Bugün 9 Haziran 2026.", s:[20, 9, 2023], e:[9, 5, 2026] }]); },
+        { t:"Kayıkçı Bulut’un kayığı 20 Ekim 2023’te suya indi. Bugün 9 Haziran 2026.", s:[20, 9, 2023], e:[9, 5, 2026] }]); },
     async () => { await talkAll([["selma", "Gemimize zeytinyağı lazım. Üç tezgâh var, üçü de “en ucuz bende” diyor."]]); setObj("En hesaplı zeytinyağı");
       await oilSheet({ stalls:[{ n:"Ayşe Hanım", q:3, p:84 }, { n:"Hasan Usta", q:5, p:135 }, { n:"Nuri Efendi", q:4, p:104 }] });
       await pageCard("Hesaplı paket", "Aynı ürünün farklı paketlerinden birim fiyatı düşük olan, fiyat bakımından daha ekonomiktir.");
@@ -4102,7 +4102,7 @@ async function run5(){
         { lines:["Bir şişe 26 sikke. 7 şişe aldık.", "Toplam fiyat: ? sikke"], tiles:[26, 7, "×", "÷", "+"], ans:182, hints:[{ t:"Toplam fiyat = miktar × birim fiyat." }] },
         { lines:["Bir müşteri 312 sikke ödedi. Bir şişe 26 sikke.", "Kaç şişe aldı? ? şişe"], tiles:[312, 26, "×", "÷", "−"], ans:12, hints:[{ t:"Miktar = toplam fiyat ÷ birim fiyat." }] },
         { lines:["Peynir tezgâhı: 15 kalıp peynir 975 sikke.", "Bir kalıp: ? sikke"], tiles:[975, 15, "×", "÷", "+"], ans:65, hints:[{ t:"Birim fiyat = toplam fiyat ÷ miktar." }] }] }); },
-    async () => { await talkAll([["narr", "Akşamüstü Bekir’in tezgâhının altında yabancı bir defter bulundu. Kapağında yine o iki harf: S. H."], ["bekir", "Bu hırsızın hesap defteri! Satırlardan biri sahte, eminim."]]); setObj("Sahte satırı bul"); await ledgerSheet();
+    async () => { await talkAll([["narr", "Akşamüstü Efe’nin tezgâhının altında yabancı bir defter bulundu. Kapağında yine o iki harf: S. H."], ["bekir", "Bu hırsızın hesap defteri! Satırlardan biri sahte, eminim."]]); setObj("Sahte satırı bul"); await ledgerSheet();
       let th; await seaScene(() => { nightTarget = .5; th = boatObj("pk/ship-pirate-small", 7, "#1d1a2e", true); th.position.copy(W(12, 4)); th.rotation.y = .5; shot(Wv(9, -1, 7), Wv(12, 4, 1)); },
         async () => { await talk("cemil", "İşte kara yelkenli! Liman ağzından süzülüyor."); const s = sail(th, [{ x:12, y:4 }, { x:14, y:8 }, { x:16, y:13 }], 9); await talk("narr", "Rüzgâr kara yelkenliyi kuzeye taşıdı. Arkasında suyun üstünde beyaz bir iz bıraktı: tuz."); await s; }, 400);
       if (th) sScene.remove(th); nightTarget = 0; }

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Harezmi'nin Sandığı - 1. Ada seslendirmesi (133 satır) - Google Gemini
+Harezmi'nin Sandığı - 1. Ada seslendirmesi (114 satır) - Google Gemini
 ------------------------------------------------------------------------
 Ek paket kurmaya gerek yok; sadece Python 3 yeterli.
 
@@ -18,135 +18,21 @@ import base64, getpass, json, os, re, sys, time, urllib.request, urllib.error, u
 
 LINES = [
  {
-  "key": "basamak|Harika Haritaya bir nokta koydun denizde bir liman buldun",
-  "v": "basamak",
-  "text": "Harika! Haritaya bir nokta koydun, denizde bir liman buldun!",
+  "key": "yusuf|Ben Deniz bu posta teknesinin kaptanıyım Yol boyunca o deri deftere gömülüp durdun Nedir o öyle",
+  "v": "yusuf",
+  "text": "Ben Deniz, bu posta teknesinin kaptanıyım. Yol boyunca o deri deftere gömülüp durdun. Nedir o öyle?",
   "dir": ""
  },
  {
-  "key": "meryem|Sırada B Limanı var",
+  "key": "yusuf|Bu Harezmi nin haritası Böyle bir haritayı okuyabilecek tek kişi loncanın başı Zeynep tir Gel evlat seni loncaya götüreyim",
+  "v": "yusuf",
+  "text": "Bu, Harezmi’nin haritası! Böyle bir haritayı okuyabilecek tek kişi loncanın başı Zeynep’tir. Gel evlat, seni loncaya götüreyim.",
+  "dir": ""
+ },
+ {
+  "key": "meryem|Hoş geldin Ben Zeynep bu loncada çalışıyorum Harezmi nin haritası sende mi Aç bakalım masaya",
   "v": "meryem",
-  "text": "Sırada B Limanı var.",
-  "dir": ""
- },
- {
-  "key": "yusuf|Rota tamam gibi Ben hemen bir deneme seferi yapıp geliyorum",
-  "v": "yusuf",
-  "text": "Rota tamam gibi… Ben hemen bir deneme seferi yapıp geliyorum.",
-  "dir": ""
- },
- {
-  "key": "yusuf|Rotada sorun yok Çoktan gittim geldim bile",
-  "v": "yusuf",
-  "text": "Rotada sorun yok. Çoktan gittim geldim bile.",
-  "dir": ""
- },
- {
-  "key": "basamak|Gördün mü Işık fenerden başlıyor ama hiç bitmiyor ufka kadar sonsuza kadar gidiyor Başı var sonu yok işte ışın Her şeyi de biliyorum harika bir papağanım",
-  "v": "basamak",
-  "text": "Gördün mü? Işık fenerden başlıyor ama hiç bitmiyor, ufka kadar, sonsuza kadar gidiyor. Başı var, sonu yok: işte ışın! Her şeyi de biliyorum, harika bir papağanım.",
-  "dir": ""
- },
- {
-  "key": "yusuf|Üç tekne de sağ salim döndü evlat Balıkçılar sana bu akşam hamsi tava borçlu",
-  "v": "yusuf",
-  "text": "Üç tekne de sağ salim döndü evlat! Balıkçılar sana bu akşam hamsi tava borçlu.",
-  "dir": ""
- },
- {
-  "key": "meryem|İki kanalın kesiştiği bir nokta oluştu Orada iki gemi çarpışabilir Kesişme noktasına sarı uyarı şamandırası koy",
-  "v": "meryem",
-  "text": "İki kanalın kesiştiği bir nokta oluştu. Orada iki gemi çarpışabilir! Kesişme noktasına sarı uyarı şamandırası koy.",
-  "dir": ""
- },
- {
-  "key": "meryem|Üçüncü kanalın sadece bir şamandırasının yeri belli Diğer şamandıranın yerini biz belirlemeliyiz Neyse ki yine işimizi kolaylaştıracak bir bilgi var elimizde Mavi kanal ile kırmızı kanal birbirine paralelmiş yani hiçbir zaman kesişmemeli bunlar",
-  "v": "meryem",
-  "text": "Üçüncü kanalın sadece bir şamandırasının yeri belli. Diğer şamandıranın yerini biz belirlemeliyiz. Neyse ki yine işimizi kolaylaştıracak bir bilgi var elimizde: Mavi kanal ile kırmızı kanal birbirine paralelmiş, yani hiçbir zaman kesişmemeli bunlar...",
-  "dir": ""
- },
- {
-  "key": "meryem|Tıpkı tren raylarının iki yanı gibi hep yan yana hiç kesişmez",
-  "v": "meryem",
-  "text": "Tıpkı tren raylarının iki yanı gibi: hep yan yana, hiç kesişmez.",
-  "dir": ""
- },
- {
-  "key": "narr|Posta teknesi Haritacılar Adası nın rıhtımına yanaştı Burası haritacıların adasıydı neredeyse her evin çatısında rüzgar gülü vardı",
-  "v": "narr",
-  "text": "Posta teknesi Haritacılar Adası’nın rıhtımına yanaştı. Burası haritacıların adasıydı; neredeyse her evin çatısında rüzgar gülü vardı.",
-  "dir": ""
- },
- {
-  "key": "narrE|Posta teknesi Haritacılar Adası nın rıhtımına yanaştı Burası haritacıların adasıydı neredeyse her evin çatısında rüzgar gülü vardı",
-  "v": "narrE",
-  "text": "Posta teknesi Haritacılar Adası’nın rıhtımına yanaştı. Burası haritacıların adasıydı; neredeyse her evin çatısında rüzgar gülü vardı.",
-  "dir": ""
- },
- {
-  "key": "narr|İskeleye adım atar atmaz şapkası gözüne kadar inik bir adam bana çarptı Defter elimden düştü Adam eğilip aldı sayfalarını bir an karıştırdı sonra Dikkat et evlat deyip geri verdi ve aceleyle kalabalığa karıştı",
-  "v": "narr",
-  "text": "İskeleye adım atar atmaz şapkası gözüne kadar inik bir adam bana çarptı. Defter elimden düştü. Adam eğilip aldı, sayfalarını bir an karıştırdı, sonra “Dikkat et evlat” deyip geri verdi ve aceleyle kalabalığa karıştı.",
-  "dir": ""
- },
- {
-  "key": "narrE|İskeleye adım atar atmaz şapkası gözüne kadar inik bir adam bana çarptı Defter elimden düştü Adam eğilip aldı sayfalarını bir an karıştırdı sonra Dikkat et evlat deyip geri verdi ve aceleyle kalabalığa karıştı",
-  "v": "narrE",
-  "text": "İskeleye adım atar atmaz şapkası gözüne kadar inik bir adam bana çarptı. Defter elimden düştü. Adam eğilip aldı, sayfalarını bir an karıştırdı, sonra “Dikkat et evlat” deyip geri verdi ve aceleyle kalabalığa karıştı.",
-  "dir": ""
- },
- {
-  "key": "yusuf|Hey evlat şu kara yelkenliye bak Güpegündüz adadan kaçar gibi uzaklaşıyor",
-  "v": "yusuf",
-  "text": "Hey evlat, şu kara yelkenliye bak! Güpegündüz, adadan kaçar gibi uzaklaşıyor.",
-  "dir": ""
- },
- {
-  "key": "narr|Kaptan iskeleye atlayıp halatı bağladı Sonra elimdeki deri defteri fark etti",
-  "v": "narr",
-  "text": "Kaptan iskeleye atlayıp halatı bağladı. Sonra elimdeki deri defteri fark etti.",
-  "dir": ""
- },
- {
-  "key": "narrE|Kaptan iskeleye atlayıp halatı bağladı Sonra elimdeki deri defteri fark etti",
-  "v": "narrE",
-  "text": "Kaptan iskeleye atlayıp halatı bağladı. Sonra elimdeki deri defteri fark etti.",
-  "dir": ""
- },
- {
-  "key": "yusuf|Ben Yusuf bu posta teknesinin kaptanıyım Yol boyunca o deri deftere gömülüp durdun Nedir o öyle",
-  "v": "yusuf",
-  "text": "Ben Yusuf, bu posta teknesinin kaptanıyım. Yol boyunca o deri deftere gömülüp durdun. Nedir o öyle?",
-  "dir": ""
- },
- {
-  "key": "narr|Defteri açıp katlanmış haritayı gösterdim Kaptan sayfaya uzun uzun baktı sonra kaşları havaya kalktı",
-  "v": "narr",
-  "text": "Defteri açıp katlanmış haritayı gösterdim. Kaptan sayfaya uzun uzun baktı, sonra kaşları havaya kalktı.",
-  "dir": ""
- },
- {
-  "key": "narrE|Defteri açıp katlanmış haritayı gösterdim Kaptan sayfaya uzun uzun baktı sonra kaşları havaya kalktı",
-  "v": "narrE",
-  "text": "Defteri açıp katlanmış haritayı gösterdim. Kaptan sayfaya uzun uzun baktı, sonra kaşları havaya kalktı.",
-  "dir": ""
- },
- {
-  "key": "yusuf|Bu Harezmi nin haritası Böyle bir haritayı okuyabilecek tek kişi loncanın başı Meryem dir Gel evlat seni loncaya götüreyim",
-  "v": "yusuf",
-  "text": "Bu, Harezmi’nin haritası! Böyle bir haritayı okuyabilecek tek kişi loncanın başı Meryem’dir. Gel evlat, seni loncaya götüreyim.",
-  "dir": ""
- },
- {
-  "key": "narrE|Haritacılar loncasının büyük salonunda pencerenin önünde kocaman bir masa vardı Masanın üstünde pirinç pergeller cetveller mürekkep hokkaları",
-  "v": "narrE",
-  "text": "Haritacılar loncasının büyük salonunda, pencerenin önünde kocaman bir masa vardı. Masanın üstünde pirinç pergeller, cetveller, mürekkep hokkaları.",
-  "dir": ""
- },
- {
-  "key": "meryem|Hoş geldin Ben Meryem bu loncada çalışıyorum Harezmi nin haritası sende mi Aç bakalım masaya",
-  "v": "meryem",
-  "text": "Hoş geldin! Ben Meryem, bu loncada çalışıyorum. Harezmi’nin haritası sende mi? Aç bakalım masaya.",
+  "text": "Hoş geldin! Ben Zeynep, bu loncada çalışıyorum. Harezmi’nin haritası sende mi? Aç bakalım masaya.",
   "dir": ""
  },
  {
@@ -198,21 +84,21 @@ LINES = [
   "dir": ""
  },
  {
-  "key": "meryem|Büyük Fener in ışığı fenerden başlar ve hiç bitmeden gider Hüsnü Dede buna ışın diyor güzel isim Cetveli kullanarak fenerden teknelere doğru bir ışın çek",
+  "key": "meryem|Büyük Fener in ışığı fenerden başlar ve hiç bitmeden gider Hikmet Dede buna ışın diyor güzel isim Cetveli kullanarak fenerden teknelere doğru bir ışın çek",
   "v": "meryem",
-  "text": "Büyük Fener’in ışığı fenerden başlar ve hiç bitmeden gider. Hüsnü Dede buna \"ışın\" diyor, güzel isim. Cetveli kullanarak fenerden teknelere doğru bir ışın çek!",
+  "text": "Büyük Fener’in ışığı fenerden başlar ve hiç bitmeden gider. Hikmet Dede buna \"ışın\" diyor, güzel isim. Cetveli kullanarak fenerden teknelere doğru bir ışın çek!",
   "dir": ""
  },
  {
-  "key": "narr|Sis dağıldığında gökyüzü yıldızlarla doldu Hüsnü Dede bizi loncanın çatısına çağırdı",
+  "key": "narr|Sis dağıldığında gökyüzü yıldızlarla doldu Hikmet Dede bizi loncanın çatısına çağırdı",
   "v": "narr",
-  "text": "Sis dağıldığında gökyüzü yıldızlarla doldu. Hüsnü Dede bizi loncanın çatısına çağırdı.",
+  "text": "Sis dağıldığında gökyüzü yıldızlarla doldu. Hikmet Dede bizi loncanın çatısına çağırdı.",
   "dir": ""
  },
  {
-  "key": "narrE|Sis dağıldığında gökyüzü yıldızlarla doldu Hüsnü Dede bizi loncanın çatısına çağırdı",
+  "key": "narrE|Sis dağıldığında gökyüzü yıldızlarla doldu Hikmet Dede bizi loncanın çatısına çağırdı",
   "v": "narrE",
-  "text": "Sis dağıldığında gökyüzü yıldızlarla doldu. Hüsnü Dede bizi loncanın çatısına çağırdı.",
+  "text": "Sis dağıldığında gökyüzü yıldızlarla doldu. Hikmet Dede bizi loncanın çatısına çağırdı.",
   "dir": ""
  },
  {
@@ -528,15 +414,15 @@ LINES = [
   "dir": ""
  },
  {
-  "key": "narr|Şapkası gözüne kadar inikti Tıpkı Fırıncı Nesrin in anlattığı adam gibi",
+  "key": "narr|Şapkası gözüne kadar inikti Tıpkı Fırıncı Tülay ın anlattığı adam gibi",
   "v": "narr",
-  "text": "Şapkası gözüne kadar inikti… Tıpkı Fırıncı Nesrin’in anlattığı adam gibi!",
+  "text": "Şapkası gözüne kadar inikti… Tıpkı Fırıncı Tülay’ın anlattığı adam gibi!",
   "dir": ""
  },
  {
-  "key": "narrE|Şapkası gözüne kadar inikti Tıpkı Fırıncı Nesrin in anlattığı adam gibi",
+  "key": "narrE|Şapkası gözüne kadar inikti Tıpkı Fırıncı Tülay ın anlattığı adam gibi",
   "v": "narrE",
-  "text": "Şapkası gözüne kadar inikti… Tıpkı Fırıncı Nesrin’in anlattığı adam gibi!",
+  "text": "Şapkası gözüne kadar inikti… Tıpkı Fırıncı Tülay’ın anlattığı adam gibi!",
   "dir": ""
  },
  {
@@ -792,15 +678,15 @@ LINES = [
   "dir": ""
  },
  {
-  "key": "narr|Yusuf Kaptan sandalla gidip kâğıdı sudan çıkardı Harezmi nin defterinden koparılmış bir sayfaydı",
+  "key": "narr|Deniz Kaptan sandalla gidip kâğıdı sudan çıkardı Harezmi nin defterinden koparılmış bir sayfaydı",
   "v": "narr",
-  "text": "Yusuf Kaptan sandalla gidip kâğıdı sudan çıkardı. Harezmi’nin defterinden koparılmış bir sayfaydı.",
+  "text": "Deniz Kaptan sandalla gidip kâğıdı sudan çıkardı. Harezmi’nin defterinden koparılmış bir sayfaydı.",
   "dir": ""
  },
  {
-  "key": "narrE|Yusuf Kaptan sandalla gidip kâğıdı sudan çıkardı Harezmi nin defterinden koparılmış bir sayfaydı",
+  "key": "narrE|Deniz Kaptan sandalla gidip kâğıdı sudan çıkardı Harezmi nin defterinden koparılmış bir sayfaydı",
   "v": "narrE",
-  "text": "Yusuf Kaptan sandalla gidip kâğıdı sudan çıkardı. Harezmi’nin defterinden koparılmış bir sayfaydı.",
+  "text": "Deniz Kaptan sandalla gidip kâğıdı sudan çıkardı. Harezmi’nin defterinden koparılmış bir sayfaydı.",
   "dir": ""
  },
  {
@@ -830,11 +716,11 @@ VOICES = {
     "kaptanE": ("Iapetus",   "Read as a ship captain speaking over a marine radio. Clear, natural, everyday speech, numbers pronounced carefully."),
     "kaptanK": ("Callirrhoe","Read as a woman ship captain speaking over a marine radio. Clear, natural, everyday speech, numbers pronounced carefully."),
     "narrE":   ("Achird",    "Read like a playful, curious 11-year-old Turkish boy telling a funny adventure to a friend. Natural, warm, smiling, not like a news reader."),
-    "meryem":  ("Sulafat",   "Read as Meryem, the warm, clever head of an old mapmakers' guild. Calm, encouraging, a little mysterious, like a favourite teacher."),
-    "yusuf":   ("Orus",      "Read as Yusuf Kaptan, a gruff but kind old post-boat captain with a deep sea-weathered voice. Short sentences, humorous, warm underneath."),
-    "husnu":   ("Charon",    "Read as Hüsnü Dede, the old keeper of the Great Lighthouse, forty years on the job. Slow, deep, kind and a little mysterious, like a grandfather telling a sea story."),
-    "rifat":   ("Alnilam",   "Read as Balıkçı Rıfat, a sun-burnt middle-aged Turkish fisherman mending his nets. Plain-spoken, slightly gossipy, lowering his voice when telling something strange."),
-    "nesrin":  ("Despina",   "Read as Fırıncı Nesrin, a cheerful, chatty town baker woman. Quick, warm, a bit dramatic when telling what happened."),
+    "meryem":  ("Sulafat",   "Read as Zeynep, the warm, clever head of an old mapmakers' guild. Calm, encouraging, a little mysterious, like a favourite teacher."),
+    "yusuf":   ("Orus",      "Read as Deniz Kaptan, a gruff but kind old post-boat captain with a deep sea-weathered voice. Short sentences, humorous, warm underneath."),
+    "husnu":   ("Charon",    "Read as Hikmet Dede, the old keeper of the Great Lighthouse, forty years on the job. Slow, deep, kind and a little mysterious, like a grandfather telling a sea story."),
+    "rifat":   ("Alnilam",   "Read as Balıkçı Arda, a sun-burnt middle-aged Turkish fisherman mending his nets. Plain-spoken, slightly gossipy, lowering his voice when telling something strange."),
+    "nesrin":  ("Despina",   "Read as Fırıncı Tülay, a cheerful, chatty town baker woman. Quick, warm, a bit dramatic when telling what happened."),
     "saadet":  ("Gacrux",    "Read as Saadet teyze, a warm, chatty elderly Turkish landlady of a seaside guesthouse who adores puzzles. Motherly and cheerful."),
 }
 MODELS = ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts"]
@@ -844,17 +730,17 @@ PRIORITY = ["narr", "narrE", "basamak", "meryem", "yusuf", "husnu", "rifat", "ne
 def is_word(t): return len(t.split()) == 1 and t[:1].islower()
 
 def make_batches(lines, done):
-    return [[l] for l in lines if l["key"] not in done]
     todo = [l for l in lines if l["key"] not in done]
     todo.sort(key=lambda l: (is_word(l["text"]), PRIORITY.index(l["v"])))
     batches, cur = [], []
     for l in todo:
-        if cur and (cur[0]["v"] != l["v"] or len(cur) >= 32 or sum(len(x["text"]) for x in cur) + len(l["text"]) > 2600 or is_word(cur[0]["text"]) != is_word(l["text"])):
+        if cur and (cur[0]["v"] != l["v"] or len(cur) >= 6 or sum(len(x["text"]) for x in cur) + len(l["text"]) > 800 or is_word(cur[0]["text"]) != is_word(l["text"])):
             batches.append(cur); cur = []
         cur.append(l)
     if cur: batches.append(cur)
     return batches
 
+class NoAudio(Exception): pass
 AUTH = {"mode": "header"}
 def call(key, model, voice, prompt):
     body = {"contents": [{"parts": [{"text": prompt}]}],
@@ -867,7 +753,9 @@ def call(key, model, voice, prompt):
     req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), headers=headers)
     with urllib.request.urlopen(req, timeout=180) as r:
         d = json.loads(r.read())
-    part = d["candidates"][0]["content"]["parts"][0]["inlineData"]
+    try: part = d["candidates"][0]["content"]["parts"][0]["inlineData"]
+    except (KeyError, IndexError):
+        raise NoAudio((d.get("candidates") or [{}])[0].get("finishReason") or str(d.get("promptFeedback", ""))[:80])
     rate = int(re.search(r"rate=(\d+)", part.get("mimeType", "rate=24000")).group(1))
     return part["data"], rate
 
@@ -911,9 +799,10 @@ def main():
         batches = make_batches(LINES, done)
     total = len(batches)
     print(f"{sum(len(b) for b in batches)} satır, {total} istekte üretilecek.\n")
-    model_i = 0
-    for i, batch in enumerate(batches, 1):
-        v = batch[0]["v"]; texts = [l["text"] for l in batch]
+    model_i = 0; queue = list(batches); i = 0
+    while queue:
+        batch = queue.pop(0); i += 1; total = i + len(queue)
+        v = batch[0]["v"]; texts = [l["text"] for l in batch]; fails = 0
         while True:
             try:
                 data, rate = call(key, MODELS[model_i], VOICES[v][0], prompt_for(v, texts))
@@ -942,6 +831,14 @@ def main():
                     m = re.search(r'"retryDelay":\s*"(\d+)', msg); wait = int(m.group(1)) + 2 if m else 30
                     print(f"  dakikalık sınır, {wait} sn bekleniyor..."); time.sleep(wait); continue
                 print(f"  hata {e.code}, tekrar deneniyor... {msg[:150]}"); time.sleep(10)
+            except NoAudio as e:
+                fails += 1
+                if fails < 2:
+                    print(f"  model ses döndürmedi ({e}), bir kez daha deneniyor..."); time.sleep(5); continue
+                if len(batch) > 1:
+                    h = len(batch) // 2; queue[:0] = [batch[:h], batch[h:]]; i -= 1
+                    print(f"  ses gelmedi, bu grup ikiye bölünüp tekrar denenecek ({len(batch)} satır)"); break
+                print(f"  bu satır için ses gelmedi, atlanıyor: {texts[0][:50]}"); break
             except Exception as e:
                 print(f"  bağlantı/yanıt hatası, tekrar deneniyor... {str(e)[:120]}"); time.sleep(10)
     if only is not None:

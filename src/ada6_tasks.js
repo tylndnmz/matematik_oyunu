@@ -1,8 +1,8 @@
 /* ===================================================================================
    ISLAND 6 · TUZLA ADASI (GEOMETRİK NİCELİKLER: ÇEVRE VE ALAN) — story and tasks
    =================================================================================== */
-PEOPLE.hatice = { n:"Tuzcu Hatice", rl:"Tuz havuzlarının ustası", av:"🧂", pitch:1.05, rate:1 };
-PEOPLE.necmi = { n:"Usta Necmi", rl:"Kiremitçi ve döşemeci", av:"🧱", pitch:.8, rate:.96 };
+PEOPLE.hatice = { n:"Tuzcu Miray", rl:"Tuz havuzlarının ustası", av:"🧂", pitch:1.05, rate:1 };
+PEOPLE.necmi = { n:"Usta Yiğit", rl:"Kiremitçi ve döşemeci", av:"🧱", pitch:.8, rate:.96 };
 PEOPLE.defne = { n:"Ressam Defne", rl:"Köyün bayrak ressamı", av:"🎨", pitch:1.2, rate:1.06 };
 
 /* ---------- the salt-pan board: a rectangle with a rope (perimeter) and/or tiles (area) ---------- */
@@ -96,10 +96,10 @@ function pixelSheet(cfg){ return new Promise(async res => {
 /* ---------- walk, run, boot ---------- */
 const PER = (w, h) => 2 * (w + h);
 const WALK6 = { start:[10, .2], npcs:[
-  { id:"hatice", n:"mc/character-female-c", at:[9.3, -1.05], face:-.3, lines:[["hatice", "Hoş geldin! Ben Hatice, bu havuzların tuzcusuyum. Her havuz bir dikdörtgen; çevresine ip gereriz, tabanına kiremit döşeriz."], ["hatice", "Dün gece biri havuzların iplerini kesmiş, planlarımı da yırtmış."]] },
-  { id:"necmi", n:"mc/character-male-d", at:[6.6, -1.15], face:.3, lines:[["necmi", "Necmi derler bana, kiremitçiyim. Bir havuzun tabanına kaç kiremit gider, şıp diye söylerim."], ["necmi", "Ama hırsız kiremit torbalarımı karıştırmış. Hangi torba hangi havuzun, bilemiyorum."]] },
+  { id:"hatice", n:"mc/character-female-c", at:[9.3, -1.05], face:-.3, lines:[["hatice", "Hoş geldin! Ben Miray, bu havuzların tuzcusuyum. Her havuz bir dikdörtgen; çevresine ip gereriz, tabanına kiremit döşeriz."], ["hatice", "Dün gece biri havuzların iplerini kesmiş, planlarımı da yırtmış."]] },
+  { id:"necmi", n:"mc/character-male-d", at:[6.6, -1.15], face:.3, lines:[["necmi", "Yiğit derler bana, kiremitçiyim. Bir havuzun tabanına kaç kiremit gider, şıp diye söylerim."], ["necmi", "Ama hırsız kiremit torbalarımı karıştırmış. Hangi torba hangi havuzun, bilemiyorum."]] },
   { id:"defne", n:"mc/character-female-f", at:[4.6, -.9], face:.5, lines:[["defne", "Ben Defne, köyün bayraklarını ben çizerim. Hep kareli kâğıda, piksel piksel."], ["defne", "Kara yelkenlinin bayrağını gördüm: dikdörtgenlerden yapılmıştı. Hepsinin alanı aynıydı ama biçimleri başkaydı!"]] }],
-  obj:"Tuzla köyünde dolaş", book:["Tuzla köyünde", ["Tuzcu Hatice (havuzların başında)", "Usta Necmi (köy meydanında)", "Ressam Defne (batıda)"]],
+  obj:"Tuzla köyünde dolaş", book:["Tuzla köyünde", ["Tuzcu Miray (havuzların başında)", "Usta Yiğit (köy meydanında)", "Ressam Defne (batıda)"]],
   intro:[["yusuf", "Ben tekneyi tuz çuvallarının yanına bağlarım. Sen köye bak."], ["algo", "Her yer bembeyaz! Gözlerim kamaştı. Tuz mu bu, kar mı?"]],
   outro:[["algo", "Kesilen ipler, yırtık planlar, aynı alanlı bayrak… Bu hırsız dikdörtgenlere takmış!"], ["hatice", "Önce havuzları onaralım. İpler ve kiremitler doğru olunca hırsızın izini de bulursun."]] };
 async function arrival6(){ await seaScene(() => { const b = boatObj("pk/ship-medium", 8.5, "#2F7DD1", true); SEA.arr = b; b.position.copy(W(9, 15)); shot(Wv(6, 2.5, 8), Wv(9, 7, 4)); },

@@ -1,9 +1,9 @@
 /* ===================================================================================
    ISLAND 2 · PUSULA KAYALIKLARI — story and tasks
    =================================================================================== */
-PEOPLE.nadide = { n:"Usta Nadide", rl:"Usturlap atölyesinin ustası", av:"🔭", pitch:.9, rate:.95 };
-PEOPLE.ferhat = { n:"Gözcü Ferhat", rl:"Doğu Gözcüsü’nün bekçisi", av:"🔭", pitch:.8, rate:1 };
-PEOPLE.zehra = { n:"Kayıkçı Zehra", rl:"Kayalıkların en hızlı kayıkçısı", av:"🚣", pitch:1.1, rate:1.05 };
+PEOPLE.nadide = { n:"Usta Mercan", rl:"Usturlap atölyesinin ustası", av:"🔭", pitch:.9, rate:.95 };
+PEOPLE.ferhat = { n:"Gözcü Güneş", rl:"Doğu Gözcüsü’nün bekçisi", av:"🔭", pitch:.8, rate:1 };
+PEOPLE.zehra = { n:"Kayıkçı Hanife", rl:"Kayalıkların en hızlı kayıkçısı", av:"🚣", pitch:1.1, rate:1.05 };
 PEOPLE.ozan = { n:"Ozan", rl:"Saat kulesinin çırağı", av:"⏰", pitch:1.3, rate:1.08 };
 
 /* ---------- 0. the mouths of the rocks: lay the set square, then take the boat through ---------- */
@@ -54,7 +54,7 @@ function mastBg(kind, ang){ return (x, O) => { x.lineCap = "round"; x.strokeStyl
     x.strokeStyle = "#3a2412"; x.lineWidth = 2; x.strokeRect(O.x, O.y - 18, 18, 18); }
   else { x.strokeStyle = "#5a3418"; x.lineWidth = 8; x.beginPath(); x.moveTo(O.x, O.y); x.lineTo(O.x + Math.cos(rad(ang)) * 240, O.y - Math.sin(rad(ang)) * 240); x.stroke(); }
   x.fillStyle = "#6b5440"; x.font = "700 18px 'Baloo 2', sans-serif"; x.textAlign = "left"; x.fillText(kind === "mast" ? "direk" : "seren", O.x + (kind === "mast" ? 10 : Math.cos(rad(ang)) * 200 - 50), kind === "mast" ? O.y - 235 : O.y - Math.sin(rad(ang)) * 200 - 14); x.fillText("güverte", O.x + 120, O.y + 28); }; }
-function sailSheet(){ return wedgeSheet({ title:"Yelken ve direk", text:"Zehra’nın kayığında takozlar kaybolmuş. Her boşluğa tam oturan takozu bul.", O:{ x:240, y:350 }, R:150, trayName:"Takozlar",
+function sailSheet(){ return wedgeSheet({ title:"Yelken ve direk", text:"Hanife’nin kayığında takozlar kaybolmuş. Her boşluğa tam oturan takozu bul.", O:{ x:240, y:350 }, R:150, trayName:"Takozlar",
   tooBig:"Bu takoz büyük geldi, sığmadı!", tooSmall:"Bu takoz küçük, arada boşluk kaldı; halat sallanır.",
   scenes:[
     { tray:[45, 55, 65], slots:[{ a0:0, m:35, fixed:true, col:"rgba(127,179,165,.85)" }, { a0:35, m:55 }], bg:mastBg("mast", 35), say:"Direk güverteye dik. Halat ile güverte arası 35°.",
@@ -292,16 +292,16 @@ function bearingTask(){
 
 /* ---------- the walk, run and boot ---------- */
 const WALK2 = { start:[10, .2], npcs:[
-  { id:"nadide", n:"mc/character-female-e", at:[8.5, -.55], face:0, lines:[["nadide", "Hoş geldin, genç haritacı. Ben Nadide, bu atölyenin ustasıyım. Harezmi usturlap denen alete bir kitap yazmıştı; biz hâlâ onun yolundan gidiyoruz."], ["nadide", "Usturlap gökteki yıldızların açısını ölçer. Açıyı bilen, yönünü asla kaybetmez."]] },
+  { id:"nadide", n:"mc/character-female-e", at:[8.5, -.55], face:0, lines:[["nadide", "Hoş geldin, genç haritacı. Ben Mercan, bu atölyenin ustasıyım. Harezmi usturlap denen alete bir kitap yazmıştı; biz hâlâ onun yolundan gidiyoruz."], ["nadide", "Usturlap gökteki yıldızların açısını ölçer. Açıyı bilen, yönünü asla kaybetmez."]] },
   { id:"ferhat", n:"mc/character-male-c", at:[11.4, .78], face:Math.PI, lines:[["ferhat", "Ben Doğu Gözcüsü’nde nöbet tutarım. Geçen gece kara bir yelkenli gördüm; dürbünümü kuzeye çevirdim, yelkenli kuzeyle tam bir açı yapıyordu."], ["ferhat", "Hangi açıyı söylemiştim? Unuttum. Ama açıölçerimiz olsaydı ölçerdik."]] },
   { id:"zehra", n:"mc/character-female-f", at:[14.3, -.7], face:-.6, lines:[["zehra", "Kayalıkların arasında kayıkla dolaşan tek kişi benim. Rotamı hep derecelerle söylerim: kırk derece sola, doksan derece sağa…"], ["zehra", "Biri gece fenerin dişlilerini bozmuş. Fener dönmezse kayalara çarpmak işten bile değil."]] },
   { id:"ozan", n:"mc/character-male-g", at:[4.2, .25], face:.4, lines:[["ozan", "Saat kulesinin akrebi kayıp! Hırsız almış. Yelkovan on ikide takılı kaldı."], ["ozan", "Saat bozulunca kasaba ne zaman yemek yiyeceğini bilmiyor. Çok kötü bir durum!"]] }],
-  obj:"Kayalıklar köyünü dolaş", book:["Pusula köyünde", ["Usta Nadide (atölyenin önünde)", "Gözcü Ferhat (rıhtımda)", "Kayıkçı Zehra (doğuda)", "Ozan (batıda)"]],
+  obj:"Kayalıklar köyünü dolaş", book:["Pusula köyünde", ["Usta Mercan (atölyenin önünde)", "Gözcü Güneş (rıhtımda)", "Kayıkçı Hanife (doğuda)", "Ozan (batıda)"]],
   intro:[["yusuf", "Ben tekneyi bağlayayım. Sen köye çık, insanlarla konuş. Hırsızı gören olmuş mu öğren."], ["algo", "Ünlemli olanlar konuşmak istiyor. Bu sefer dört kişi var, ayaklarını hazırla!"]],
   outro:[["algo", "Bozuk bir fener, kayıp bir akrep, unutulmuş bir açı… Hırsız bu adada da iş başında!"], ["nadide", "Atölyeye gel. Önce fenerimizi yeniden döndürmemiz lazım."]] };
 const TASK_NAMES2 = ["Kayalıkların ağızları (dar, dik, geniş)", "Pusula köyü", "Dönen fener (tam açı, doğru açı, derece)", "Usturlap atölyesi (açıölçerle ölçme)", "Gizli koyun rotası (açı çizme)", "Saat kulesi", "Rüzgârgülü (komşu açılar)", "Yelken ve direk (tümler, bütünler)", "Kırık mozaik (360°)", "Kanallar (kesişen, çakışık, kesen)", "Makaslı köprü (ters açılar)", "Üç kanal bulmacası", "Hırsızın izi"];
 async function arrival(){ await seaScene(() => { const b = boatObj("pk/ship-medium", 8.5, "#2F7DD1", true); SEA.arr = b; b.position.copy(W(9, 15)); shot(Wv(5, 4, 9), Wv(9, 9, 1)); },
-    async () => { const s = sail(SEA.arr, dockPath([{ x:9, y:15 }, { x:11, y:10.5 }, { x:11, y:5 }, { x:10, y:2 }]), 8); await talkAll([["narr", "Üç gün sonra Yusuf Kaptan’ın teknesiyle Pusula Kayalıkları’na vardık. Sivri kayalar denizden mızrak gibi yükseliyordu."], ["yusuf", "Bu kayaların arasından ancak açıyı bilen geçer. Kimi geçidin ağzı dar, kimi geniş."]]); await s; }, 500);
+    async () => { const s = sail(SEA.arr, dockPath([{ x:9, y:15 }, { x:11, y:10.5 }, { x:11, y:5 }, { x:10, y:2 }]), 8); await talkAll([["narr", "Üç gün sonra Deniz Kaptan’ın teknesiyle Pusula Kayalıkları’na vardık. Sivri kayalar denizden mızrak gibi yükseliyordu."], ["yusuf", "Bu kayaların arasından ancak açıyı bilen geçer. Kimi geçidin ağzı dar, kimi geniş."]]); await s; }, 500);
   if (SEA.arr) sScene.remove(SEA.arr); }
 async function run2(){
   const start = window.__startAt || window.__resume || 0; ACTIVE = "table"; await fade(false, 300);
